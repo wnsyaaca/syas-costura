@@ -1,9 +1,8 @@
-﻿
-<a href="https://wa.me/6281266649126?text=Halo%20Sya's%20Costura,%20saya%20mau%20konsultasi%20jahit"
+﻿<a href="https://wa.me/6281266649126?text=Halo%20Sya's%20Costura,%20saya%20mau%20konsultasi%20jahit"
    target="_blank"
    rel="noopener noreferrer"
    aria-label="Chat WhatsApp Sya's Costura"
-   class="wa-float fixed bottom-6 right-6 z-50 flex items-center rounded-full bg-[#665246] text-white shadow-xl transition-all duration-500 ease-in-out hover:bg-[#292522] hover:-translate-y-1 group"
+   class="wa-float fixed bottom-6 right-6 z-50 flex items-center rounded-full bg-[#829FB4] text-white shadow-xl transition-all duration-500 ease-in-out hover:bg-[#6E8CA2] hover:-translate-y-1 group"
    style="width: 58px; height: 58px; overflow: hidden;">
 
     <span class="flex h-[58px] w-[58px] min-w-[58px] items-center justify-center">

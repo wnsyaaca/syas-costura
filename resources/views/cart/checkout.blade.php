@@ -13,13 +13,13 @@
         max-width: 1180px;
         margin: 0 auto;
         padding: 48px 22px 80px;
-        color: #342b25;
+        color: #34343A;
     }
     .checkout-heading {
         margin-bottom: 34px;
     }
     .checkout-heading small {
-        color: #9a806b;
+        color: #829FB4;
         letter-spacing: 3px;
         font-size: 11px;
         text-transform: uppercase;
@@ -29,9 +29,10 @@
         font-size: clamp(30px, 5vw, 42px);
         font-weight: 400;
         margin: 10px 0;
+        color: #34343A;
     }
     .checkout-heading p {
-        color: #81766e;
+        color: #687783;
         margin: 0;
         font-size: 14px;
     }
@@ -42,8 +43,8 @@
         align-items: start;
     }
     .checkout-panel {
-        background: #fff;
-        border: 1px solid #eee7df;
+        background: #FFFFFF;
+        border: 1px solid #D5DEE5;
         border-radius: 12px;
         padding: 26px;
         margin-bottom: 22px;
@@ -53,6 +54,7 @@
         font-size: 23px;
         font-weight: 400;
         margin: 0 0 22px;
+        color: #34343A;
     }
     .checkout-field {
         margin-bottom: 18px;
@@ -62,23 +64,24 @@
         font-size: 13px;
         font-weight: 600;
         margin-bottom: 8px;
+        color: #34343A;
     }
     .checkout-field input,
     .checkout-field textarea {
         width: 100%;
-        border: 1px solid #ded5cc;
+        border: 1px solid #D5DEE5;
         border-radius: 7px;
         padding: 12px 13px;
         font: inherit;
         font-size: 14px;
-        color: #342b25;
-        background: #fff;
+        color: #34343A;
+        background: #FFFFFF;
         outline: none;
     }
     .checkout-field input:focus,
     .checkout-field textarea:focus {
-        border-color: #98775d;
-        box-shadow: 0 0 0 2px rgba(152,119,93,.10);
+        border-color: #829FB4;
+        box-shadow: 0 0 0 2px rgba(130,159,180,.15);
     }
     .checkout-field textarea {
         min-height: 105px;
@@ -87,14 +90,14 @@
     .checkout-field small {
         display: block;
         margin-top: 6px;
-        color: #8b8179;
+        color: #687783;
         font-size: 12px;
     }
     .checkout-product {
         display: flex;
         gap: 15px;
         padding: 16px 0;
-        border-bottom: 1px solid #eee8e2;
+        border-bottom: 1px solid #D5DEE5;
     }
     .checkout-product:first-of-type {
         padding-top: 0;
@@ -108,7 +111,7 @@
         height: 105px;
         object-fit: cover;
         border-radius: 7px;
-        background: #f4f0eb;
+        background: #EAF2F6;
         flex-shrink: 0;
     }
     .checkout-product-info {
@@ -119,9 +122,10 @@
         font-size: 15px;
         font-weight: 600;
         margin: 2px 0 7px;
+        color: #34343A;
     }
     .checkout-product-info p {
-        color: #81766e;
+        color: #687783;
         font-size: 12px;
         margin: 4px 0;
     }
@@ -129,32 +133,34 @@
         font-size: 13px;
         font-weight: 600;
         margin-top: 9px;
+        color: #536D80;
     }
     .payment-option {
         display: flex;
         gap: 12px;
         align-items: flex-start;
         padding: 15px;
-        border: 1px solid #e5ddd5;
+        border: 1px solid #D5DEE5;
         border-radius: 8px;
         margin-bottom: 12px;
         cursor: pointer;
     }
     .payment-option:has(input:checked) {
-        border-color: #98775d;
-        background: #faf7f3;
+        border-color: #829FB4;
+        background: #EAF2F6;
     }
     .payment-option input {
         margin-top: 4px;
-        accent-color: #76583f;
+        accent-color: #829FB4;
     }
     .payment-option strong {
         display: block;
         font-size: 14px;
         margin-bottom: 4px;
+        color: #34343A;
     }
     .payment-option span {
-        color: #81766e;
+        color: #687783;
         font-size: 12px;
     }
     .checkout-summary {
@@ -167,21 +173,27 @@
         gap: 15px;
         margin: 15px 0;
         font-size: 14px;
-        color: #756a61;
+        color: #687783;
+    }
+    .summary-line strong {
+        color: #34343A;
     }
     .summary-total {
-        border-top: 1px solid #e9e1d9;
+        border-top: 1px solid #D5DEE5;
         padding-top: 18px;
         margin-top: 18px;
-        color: #342b25;
+        color: #34343A;
         font-size: 17px;
         font-weight: 700;
     }
+    .summary-total strong {
+        color: #536D80;
+    }
     .checkout-note {
-        background: #f8f5f1;
+        background: #EAF2F6;
         border-radius: 8px;
         padding: 13px;
-        color: #76695e;
+        color: #536D80;
         font-size: 12px;
         line-height: 1.7;
         margin: 18px 0;
@@ -190,7 +202,7 @@
         width: 100%;
         border: 0;
         border-radius: 7px;
-        background: #594536;
+        background: #829FB4;
         color: white;
         padding: 15px 18px;
         font-size: 14px;
@@ -199,18 +211,21 @@
         transition: background .2s;
     }
     .checkout-submit:hover {
-        background: #403126;
+        background: #6E8CA2;
     }
     .checkout-back {
         display: block;
         text-align: center;
-        color: #806b58;
+        color: #829FB4;
         text-decoration: none;
         font-size: 13px;
         margin-top: 16px;
     }
+    .checkout-back:hover {
+        color: #536D80;
+    }
     .checkout-error {
-        color: #a33b32;
+        color: #A33B32;
         font-size: 12px;
         margin-top: 6px;
     }
@@ -235,13 +250,13 @@
     </div>
 
     @if(session('error'))
-        <div class="checkout-panel" style="color:#a33b32; margin-bottom:20px;">
+        <div class="checkout-panel" style="color:#A33B32; margin-bottom:20px;">
             {{ session('error') }}
         </div>
     @endif
 
     @if($errors->any())
-        <div class="checkout-panel" style="border-color:#e6c4bf; color:#a33b32;">
+        <div class="checkout-panel" style="border-color:#E6C4BF; color:#A33B32;">
             <strong>Periksa kembali data berikut:</strong>
             <ul style="margin:10px 0 0; padding-left:20px;">
                 @foreach($errors->all() as $error)
@@ -396,7 +411,7 @@
                             @if($imageUrl)
                                 <img src="{{ $imageUrl }}" alt="{{ $item['service']->name }}">
                             @else
-                                <div style="width:82px;height:105px;border-radius:7px;background:#f4f0eb;display:flex;align-items:center;justify-content:center;color:#9b8b7d;font-size:11px;text-align:center;flex-shrink:0;">
+                                <div style="width:82px;height:105px;border-radius:7px;background:#EAF2F6;display:flex;align-items:center;justify-content:center;color:#687783;font-size:11px;text-align:center;flex-shrink:0;">
                                     Sya's Costura
                                 </div>
                             @endif

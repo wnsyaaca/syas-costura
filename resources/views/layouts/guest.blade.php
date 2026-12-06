@@ -24,8 +24,8 @@
         body {
             margin: 0;
             font-family: 'DM Sans', sans-serif;
-            background: #F7F4EE;
-            color: #292522;
+            background: #E8EDF1;
+            color: #34343A;
         }
 
         .auth-shell {
@@ -34,31 +34,45 @@
             grid-template-columns: 1.05fr 0.95fr;
         }
 
+        /* LEFT VISUAL PANEL */
+
         .auth-visual {
             position: relative;
             min-height: 100vh;
             overflow: hidden;
-            background: #665246;
+            isolation: isolate;
+            background: #536D80;
         }
 
         .auth-visual img {
             position: absolute;
             inset: 0;
+            z-index: -2;
+            display: block;
             width: 100%;
             height: 100%;
             object-fit: cover;
-            object-position: center;
+            object-position: center 45%;
+            transform: scale(1.02);
         }
 
-        .auth-visual::after {
+        .auth-visual::before {
             content: "";
             position: absolute;
             inset: 0;
-            background: linear-gradient(
-                180deg,
-                rgba(41, 37, 34, 0.05),
-                rgba(41, 37, 34, 0.72)
-            );
+            z-index: -1;
+            background:
+                linear-gradient(
+                    180deg,
+                    rgba(30, 42, 54, 0.08) 0%,
+                    rgba(45, 60, 75, 0.20) 35%,
+                    rgba(37, 49, 63, 0.86) 100%
+                ),
+                linear-gradient(
+                    110deg,
+                    rgba(183, 208, 224, 0.20),
+                    transparent 65%
+                );
         }
 
         .visual-content {
@@ -67,15 +81,17 @@
             left: 9%;
             right: 9%;
             bottom: 10%;
-            color: #fff;
+            color: #FFFFFF;
         }
 
         .visual-content .eyebrow {
-            font-size: 11px;
-            letter-spacing: 4px;
+            display: inline-block;
+            font-size: 10px;
+            font-weight: 600;
+            letter-spacing: 3.5px;
             text-transform: uppercase;
-            color: #E6DED2;
-            margin-bottom: 18px;
+            color: #D8EAF5;
+            margin-bottom: 20px;
         }
 
         .visual-content h1 {
@@ -84,15 +100,20 @@
             line-height: 1.1;
             font-weight: 500;
             margin: 0;
+            color: #FFFFFF;
+            text-shadow: 0 2px 18px rgba(20, 30, 40, 0.18);
         }
 
         .visual-content p {
             max-width: 390px;
-            margin-top: 18px;
-            color: #F7F4EE;
-            line-height: 1.8;
+            margin-top: 20px;
+            color: #E8F0F5;
+            line-height: 1.9;
             font-size: 14px;
+            text-shadow: 0 1px 8px rgba(20, 30, 40, 0.25);
         }
+
+        /* RIGHT LOGIN PANEL */
 
         .auth-panel {
             min-height: 100vh;
@@ -100,7 +121,7 @@
             align-items: center;
             justify-content: center;
             padding: 55px 9%;
-            background: #F7F4EE;
+            background: #FFFFFF;
         }
 
         .auth-content {
@@ -113,14 +134,14 @@
             font-size: 25px;
             font-weight: 600;
             letter-spacing: 0.5px;
-            color: #665246;
+            color: #34343A;
         }
 
         .brand-caption {
             font-size: 10px;
             letter-spacing: 3px;
             text-transform: uppercase;
-            color: #A1876C;
+            color: #829FB4;
             margin-top: 5px;
         }
 
@@ -129,12 +150,12 @@
             font-size: 38px;
             line-height: 1.2;
             font-weight: 500;
-            color: #292522;
+            color: #34343A;
             margin-top: 48px;
         }
 
         .auth-description {
-            color: #806B57;
+            color: #687783;
             font-size: 14px;
             margin-top: 10px;
             margin-bottom: 30px;
@@ -142,7 +163,7 @@
 
         .auth-label {
             display: block;
-            color: #665246;
+            color: #536D80;
             font-size: 13px;
             font-weight: 600;
             margin-bottom: 9px;
@@ -151,11 +172,11 @@
         .auth-input {
             display: block;
             width: 100%;
-            border: 1px solid #DED5C9;
+            border: 1px solid #D5DEE5;
             border-radius: 9px;
             padding: 14px 15px;
-            background: #FFFEFC;
-            color: #292522;
+            background: #FFFFFF;
+            color: #34343A;
             font-family: 'DM Sans', sans-serif;
             font-size: 14px;
             outline: none;
@@ -163,12 +184,12 @@
         }
 
         .auth-input:focus {
-            border-color: #806B57;
-            box-shadow: 0 0 0 3px rgba(161, 135, 108, 0.12);
+            border-color: #829FB4;
+            box-shadow: 0 0 0 3px rgba(130, 159, 180, 0.16);
         }
 
         .auth-input::placeholder {
-            color: #B4A99B;
+            color: #A0ADB7;
         }
 
         .auth-field {
@@ -180,7 +201,7 @@
             width: 100%;
             border: none;
             border-radius: 9px;
-            background: #665246;
+            background: #829FB4;
             color: white;
             padding: 15px;
             font-family: 'DM Sans', sans-serif;
@@ -192,18 +213,18 @@
         }
 
         .auth-button:hover {
-            background: #292522;
+            background: #6E8CA2;
             transform: translateY(-1px);
         }
 
         .auth-link {
-            color: #806B57;
+            color: #687783;
             text-decoration: none;
             font-size: 13px;
         }
 
         .auth-link:hover {
-            color: #292522;
+            color: #536D80;
             text-decoration: underline;
         }
 
@@ -215,12 +236,12 @@
 
         .auth-divider {
             height: 1px;
-            background: #E6DED2;
+            background: #D5DEE5;
             margin: 27px 0;
         }
 
         .auth-footer {
-            color: #A1876C;
+            color: #82909B;
             font-size: 11px;
             text-align: center;
             margin-top: 35px;
@@ -232,14 +253,16 @@
             align-items: center;
             gap: 9px;
             font-size: 13px;
-            color: #806B57;
+            color: #687783;
         }
 
         .remember-label input {
-            accent-color: #665246;
+            accent-color: #829FB4;
             width: 15px;
             height: 15px;
         }
+
+        /* RESPONSIVE */
 
         @media (max-width: 800px) {
             .auth-shell {
@@ -247,12 +270,17 @@
             }
 
             .auth-visual {
-                min-height: 230px;
-                height: 230px;
+                min-height: 280px;
+                height: 280px;
+            }
+
+            .auth-visual img {
+                object-position: center 42%;
             }
 
             .visual-content {
                 left: 7%;
+                right: 7%;
                 bottom: 9%;
             }
 
@@ -266,6 +294,7 @@
 
             .visual-content .eyebrow {
                 margin-bottom: 9px;
+                font-size: 9px;
             }
 
             .auth-panel {
@@ -278,6 +307,25 @@
                 font-size: 33px;
             }
         }
+
+        @media (max-width: 420px) {
+            .auth-visual {
+                min-height: 240px;
+                height: 240px;
+            }
+
+            .visual-content h1 {
+                font-size: 31px;
+            }
+
+            .visual-content .eyebrow {
+                letter-spacing: 2.5px;
+            }
+
+            .auth-panel {
+                padding: 38px 7%;
+            }
+        }
     </style>
 </head>
 
@@ -286,13 +334,18 @@
     <main class="auth-shell">
 
         <section class="auth-visual">
+
             <img
-                src="{{ asset('images/atelier-costura.png') }}"
-                alt="Sya's Costura Fashion Atelier"
+                src="https://images.pexels.com/photos/7147464/pexels-photo-7147464.jpeg?auto=compress&cs=tinysrgb&w=1600"
+                alt="Fashion atelier with mannequin and sewing machine"
+                onerror="this.onerror=null;this.src='https://images.pexels.com/photos/7147607/pexels-photo-7147607.jpeg?auto=compress&cs=tinysrgb&w=1600';"
             >
 
             <div class="visual-content">
-                <div class="eyebrow">Sya's Costura · Est. Atelier</div>
+
+                <div class="eyebrow">
+                    SYA'S COSTURA <span aria-hidden="true">•</span> EST. ATELIER
+                </div>
 
                 <h1>
                     The Art of<br>
@@ -303,6 +356,7 @@
                     Every stitch tells a story. Discover the beauty of
                     custom-made fashion, crafted with care and made for you.
                 </p>
+
             </div>
         </section>
 

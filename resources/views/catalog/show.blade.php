@@ -9,8 +9,6 @@
     |--------------------------------------------------------------------------
     | GALERI FOTO PRODUK
     |--------------------------------------------------------------------------
-    | Foto utama dan tambahan dibaca dari database produk.
-    | Tidak ada foto acak berdasarkan nama produk.
     */
 
     $galleryImages = [];
@@ -34,7 +32,6 @@
         return asset('storage/' . ltrim($image, '/'));
     };
 
-    // Foto utama.
     if (!empty($service->image_path)) {
         $mainImage = $formatImageUrl($service->image_path);
 
@@ -43,7 +40,6 @@
         }
     }
 
-    // Foto tambahan produk yang sama.
     foreach (($service->gallery_images ?? []) as $image) {
         $formattedImage = $formatImageUrl($image);
 
@@ -52,7 +48,6 @@
         }
     }
 
-    // Hilangkan duplikasi foto.
     $galleryImages = array_values(array_unique($galleryImages));
 
     $colors = $service->available_colors ?? [];
@@ -71,30 +66,27 @@
     ];
 @endphp
 
-<div class="min-h-screen bg-[#FAF8F4] py-10">
+<div class="min-h-screen bg-[#E8EDF1] py-6 sm:py-7">
 
     <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
 
         {{-- KEMBALI --}}
         <a
             href="{{ route('katalog') }}"
-            class="inline-flex items-center gap-2 text-sm text-[#8B8178] transition hover:text-[#665246]"
+            class="inline-flex items-center gap-2 text-sm text-[#687783] transition hover:text-[#536D80]"
         >
             ← Kembali ke Katalog
         </a>
 
-        <div class="mt-8 grid grid-cols-1 items-start gap-10 lg:grid-cols-2 lg:gap-14">
+        <div class="mt-5 grid grid-cols-1 items-start gap-7 lg:grid-cols-2 lg:gap-10">
 
-            {{-- ================================================= --}}
             {{-- GALERI FOTO --}}
-            {{-- ================================================= --}}
-
             <div>
 
                 <div class="relative">
 
                     <div
-                        class="relative overflow-hidden rounded-[28px] bg-[#EAE3D9]"
+                        class="relative overflow-hidden rounded-[28px] bg-[#DDE5EB]"
                         style="aspect-ratio: 4 / 5;"
                     >
 
@@ -109,7 +101,7 @@
 
                             @if(count($galleryImages) > 1)
 
-                                <div class="absolute bottom-4 right-4 rounded-full bg-black/55 px-4 py-2 text-xs font-medium text-white backdrop-blur-sm">
+                                <div class="absolute bottom-4 right-4 rounded-full bg-[#34343A]/75 px-4 py-2 text-xs font-medium text-white backdrop-blur-sm">
                                     <span id="currentImageNumber">1</span>
                                     / {{ count($galleryImages) }}
                                 </div>
@@ -118,7 +110,7 @@
                                     type="button"
                                     onclick="changeSlide(-1)"
                                     aria-label="Foto sebelumnya"
-                                    class="absolute left-3 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-white/90 text-xl text-[#665246] shadow-lg transition hover:bg-white"
+                                    class="absolute left-3 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-white/90 text-xl text-[#536D80] shadow-lg transition hover:bg-white"
                                 >
                                     &#10094;
                                 </button>
@@ -127,7 +119,7 @@
                                     type="button"
                                     onclick="changeSlide(1)"
                                     aria-label="Foto berikutnya"
-                                    class="absolute right-3 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-white/90 text-xl text-[#665246] shadow-lg transition hover:bg-white"
+                                    class="absolute right-3 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-white/90 text-xl text-[#536D80] shadow-lg transition hover:bg-white"
                                 >
                                     &#10095;
                                 </button>
@@ -138,13 +130,13 @@
 
                             <div class="flex h-full w-full flex-col items-center justify-center">
 
-                                <span class="text-6xl text-[#A1876C]">✂</span>
+                                <span class="text-6xl text-[#829FB4]">✂</span>
 
-                                <p class="mt-4 font-serif text-2xl text-[#665246]">
+                                <p class="mt-4 font-serif text-2xl text-[#536D80]">
                                     Sya's Costura
                                 </p>
 
-                                <p class="mt-2 text-sm text-[#806B57]">
+                                <p class="mt-2 text-sm text-[#687783]">
                                     Foto produk belum tersedia
                                 </p>
 
@@ -159,7 +151,7 @@
 
                         <div
                             id="thumbnailContainer"
-                            class="mt-4 flex gap-3 overflow-x-auto pb-3"
+                            class="mt-3 flex gap-3 overflow-x-auto pb-2"
                         >
 
                             @foreach($galleryImages as $index => $image)
@@ -168,7 +160,7 @@
                                     type="button"
                                     onclick="goToSlide({{ $index }})"
                                     data-thumbnail="{{ $index }}"
-                                    class="h-24 w-20 flex-shrink-0 overflow-hidden rounded-xl border-2 transition {{ $index === 0 ? 'border-[#806B57]' : 'border-transparent opacity-70 hover:opacity-100' }}"
+                                    class="h-24 w-20 flex-shrink-0 overflow-hidden rounded-xl border-2 transition {{ $index === 0 ? 'border-[#829FB4]' : 'border-transparent opacity-70 hover:opacity-100' }}"
                                 >
 
                                     <img
@@ -184,7 +176,7 @@
 
                         </div>
 
-                        <p class="mt-2 text-center text-xs text-[#A49A8E]">
+                        <p class="mt-1 text-center text-xs text-[#82909A]">
                             Geser foto atau pilih gambar kecil untuk melihat koleksi
                         </p>
 
@@ -192,90 +184,66 @@
 
                 </div>
 
-                {{-- INFORMASI ATELIER --}}
-                <div class="mt-5 rounded-2xl border border-[#E9E1D7] bg-white p-5">
-
-                    <p class="text-xs font-semibold uppercase tracking-[0.2em] text-[#A1876C]">
-                        Sya's Costura Atelier
-                    </p>
-
-                    <p class="mt-2 font-serif text-xl text-[#46372D]">
-                        Elegance in Every Detail
-                    </p>
-
-                    <p class="mt-2 text-sm leading-7 text-[#81766B]">
-                        Setiap koleksi dipilih dengan memperhatikan detail,
-                        kenyamanan, dan keindahan desain.
-                    </p>
-
-                </div>
-
             </div>
 
-            {{-- ================================================= --}}
             {{-- INFORMASI PRODUK --}}
-            {{-- ================================================= --}}
-
             <div>
 
                 @if(!empty($service->series))
-                    <p class="text-xs font-semibold uppercase tracking-[0.3em] text-[#A1876C]">
+                    <p class="text-xs font-semibold uppercase tracking-[0.3em] text-[#829FB4]">
                         {{ $service->series }}
                     </p>
                 @endif
 
-                <p class="mt-3 text-xs font-semibold uppercase tracking-[0.3em] text-[#A1876C]">
+                <p class="mt-1.5 text-xs font-semibold uppercase tracking-[0.3em] text-[#829FB4]">
                     {{ $service->category->name ?? 'Our Collection' }}
                 </p>
 
-                <h1 class="mt-4 font-serif text-3xl font-bold leading-tight text-[#292522] md:text-4xl">
+                <h1 class="mt-2 font-serif text-3xl font-bold leading-tight text-[#34343A] md:text-4xl">
                     {{ $service->name }}
                 </h1>
 
-                <p class="mt-5 text-2xl font-semibold text-[#806B57]">
+                <p class="mt-3 text-2xl font-semibold text-[#536D80]">
                     Rp {{ number_format($service->price, 0, ',', '.') }}
                 </p>
 
-                <p class="mt-2 text-xs text-[#A49A8E]">
+                <p class="mt-1 text-xs text-[#82909A]">
                     Harga produk
                 </p>
 
-                <div class="my-7 border-t border-[#E6DED2]"></div>
+                <div class="my-5 border-t border-[#D5DEE5]"></div>
 
                 {{-- DESKRIPSI --}}
                 <div>
 
-                    <h2 class="font-semibold text-[#292522]">
+                    <h2 class="font-semibold text-[#34343A]">
                         Deskripsi Produk
                     </h2>
 
-                    <p class="mt-3 text-sm leading-8 text-[#81766B]">
+                    <p class="mt-2 text-sm leading-7 text-[#687783]">
                         {{ $service->description ?: "Koleksi pilihan dari Sya's Costura yang dirancang dengan perhatian pada detail dan kenyamanan." }}
                     </p>
 
                 </div>
 
                 {{-- KEBUTUHAN BAHAN --}}
-                <div class="mt-6 rounded-2xl bg-[#F1ECE3] p-5">
+                <div class="mt-5 rounded-2xl bg-[#DDE7EE] p-4">
 
-                    <p class="text-xs uppercase tracking-wider text-[#806B57]">
+                    <p class="text-xs uppercase tracking-wider text-[#536D80]">
                         Estimasi kebutuhan bahan
                     </p>
 
-                    <p class="mt-2 font-semibold text-[#665246]">
+                    <p class="mt-1.5 font-semibold text-[#34343A]">
                         {{ $service->fabric_need_meter ?? 0 }} meter
                     </p>
 
                 </div>
 
-                {{-- ================================================= --}}
                 {{-- FORM KERANJANG --}}
-                {{-- ================================================= --}}
-
                 <form
                     action="{{ route('cart.store', $service->id) }}"
                     method="POST"
-                    class="mt-8"
+                    class="mt-6"
                 >
 
                     @csrf
@@ -283,7 +251,7 @@
                     {{-- PILIH WARNA --}}
                     <div>
 
-                        <label class="block text-sm font-semibold text-[#46372D]">
+                        <label class="block text-sm font-semibold text-[#34343A]">
                             Pilih Warna
                         </label>
 
@@ -291,7 +259,7 @@
 
                             <select
                                 name="color"
-                                class="mt-3 w-full rounded-xl border border-[#DED5CA] bg-white px-4 py-3 text-sm text-[#665246] outline-none focus:border-[#806B57]"
+                                class="mt-2 w-full rounded-xl border border-[#D5DEE5] bg-white px-4 py-3 text-sm text-[#536D80] outline-none focus:border-[#829FB4]"
                             >
 
                                 <option value="">
@@ -313,7 +281,7 @@
 
                         @else
 
-                            <p class="mt-3 text-sm text-[#A49A8E]">
+                            <p class="mt-2 text-sm text-[#82909A]">
                                 Pilihan warna belum ditambahkan untuk produk ini.
                             </p>
 
@@ -330,13 +298,13 @@
                     </div>
 
                     {{-- PILIH UKURAN --}}
-                    <div class="mt-7">
+                    <div class="mt-5">
 
-                        <label class="block text-sm font-semibold text-[#46372D]">
+                        <label class="block text-sm font-semibold text-[#34343A]">
                             Pilihan Ukuran
                         </label>
 
-                        <div class="mt-3 grid grid-cols-2 gap-3">
+                        <div class="mt-2 grid grid-cols-2 gap-3">
 
                             <label class="cursor-pointer">
 
@@ -349,7 +317,7 @@
                                     onchange="toggleCustomSize()"
                                 >
 
-                                <div class="rounded-xl border border-[#DED5CA] bg-white p-4 text-center text-sm text-[#665246] transition peer-checked:border-[#806B57] peer-checked:bg-[#F1ECE3] peer-checked:font-semibold">
+                                <div class="rounded-xl border border-[#D5DEE5] bg-white p-4 text-center text-sm text-[#536D80] transition peer-checked:border-[#829FB4] peer-checked:bg-[#EAF2F6] peer-checked:font-semibold">
                                     Ukuran Standar
                                 </div>
 
@@ -368,7 +336,7 @@
                                         onchange="toggleCustomSize()"
                                     >
 
-                                    <div class="rounded-xl border border-[#DED5CA] bg-white p-4 text-center text-sm text-[#665246] transition peer-checked:border-[#806B57] peer-checked:bg-[#F1ECE3] peer-checked:font-semibold">
+                                    <div class="rounded-xl border border-[#D5DEE5] bg-white p-4 text-center text-sm text-[#536D80] transition peer-checked:border-[#829FB4] peer-checked:bg-[#EAF2F6] peer-checked:font-semibold">
                                         Custom Size
                                     </div>
 
@@ -379,13 +347,13 @@
                         </div>
 
                         {{-- UKURAN STANDAR --}}
-                        <div id="standardSizeSection" class="mt-5">
+                        <div id="standardSizeSection" class="mt-4">
 
-                            <label class="block text-sm text-[#665246]">
+                            <label class="block text-sm text-[#536D80]">
                                 Pilih ukuran
                             </label>
 
-                            <div class="mt-3 flex flex-wrap gap-3">
+                            <div class="mt-2 flex flex-wrap gap-3">
 
                                 @foreach($sizes as $size)
 
@@ -399,7 +367,7 @@
                                             {{ old('size_label') == $size ? 'checked' : '' }}
                                         >
 
-                                        <div class="flex h-12 min-w-12 items-center justify-center rounded-lg border border-[#DED5CA] bg-white px-4 text-sm text-[#665246] transition peer-checked:border-[#806B57] peer-checked:bg-[#806B57] peer-checked:text-white">
+                                        <div class="flex h-12 min-w-12 items-center justify-center rounded-lg border border-[#D5DEE5] bg-white px-4 text-sm text-[#536D80] transition peer-checked:border-[#829FB4] peer-checked:bg-[#829FB4] peer-checked:text-white">
                                             {{ $size }}
                                         </div>
 
@@ -420,25 +388,25 @@
                         {{-- UKURAN CUSTOM --}}
                         @if($service->allow_custom_size)
 
-                            <div id="customSizeSection" class="mt-5 hidden">
+                            <div id="customSizeSection" class="mt-4 hidden">
 
-                                <div class="rounded-2xl border border-[#E5DDD3] bg-white p-5">
+                                <div class="rounded-2xl border border-[#D5DEE5] bg-white p-5">
 
-                                    <h3 class="font-serif text-xl text-[#46372D]">
+                                    <h3 class="font-serif text-xl text-[#34343A]">
                                         Ukuran Badan Custom
                                     </h3>
 
-                                    <p class="mt-2 text-xs leading-6 text-[#A49A8E]">
+                                    <p class="mt-2 text-xs leading-6 text-[#82909A]">
                                         Masukkan ukuran badan dalam satuan centimeter (cm).
                                     </p>
 
-                                    <div class="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2">
+                                    <div class="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
 
                                         @foreach($measurementFields as $field => $label)
 
                                             <div>
 
-                                                <label class="text-xs font-medium text-[#665246]">
+                                                <label class="text-xs font-medium text-[#536D80]">
                                                     {{ $label }}
                                                 </label>
 
@@ -452,10 +420,10 @@
                                                         name="custom_measurements[{{ $field }}]"
                                                         value="{{ old('custom_measurements.' . $field) }}"
                                                         placeholder="Contoh: 90"
-                                                        class="w-full rounded-xl border border-[#DED5CA] bg-[#FAF8F4] px-4 py-3 pr-12 text-sm outline-none focus:border-[#806B57]"
+                                                        class="w-full rounded-xl border border-[#D5DEE5] bg-[#F1F5F8] px-4 py-3 pr-12 text-sm outline-none focus:border-[#829FB4]"
                                                     >
 
-                                                    <span class="absolute right-4 top-1/2 -translate-y-1/2 text-xs text-[#A49A8E]">
+                                                    <span class="absolute right-4 top-1/2 -translate-y-1/2 text-xs text-[#82909A]">
                                                         cm
                                                     </span>
 
@@ -488,11 +456,11 @@
                     </div>
 
                     {{-- JUMLAH --}}
-                    <div class="mt-7">
+                    <div class="mt-5">
 
                         <label
                             for="quantity"
-                            class="block text-sm font-semibold text-[#46372D]"
+                            class="block text-sm font-semibold text-[#34343A]"
                         >
                             Jumlah Produk
                         </label>
@@ -505,7 +473,7 @@
                             max="20"
                             value="{{ old('quantity', 1) }}"
                             required
-                            class="mt-3 w-28 rounded-xl border border-[#DED5CA] bg-white px-4 py-3 text-center text-sm text-[#665246] outline-none focus:border-[#806B57]"
+                            class="mt-2 w-28 rounded-xl border border-[#D5DEE5] bg-white px-4 py-3 text-center text-sm text-[#536D80] outline-none focus:border-[#829FB4]"
                         >
 
                         @error('quantity')
@@ -516,12 +484,12 @@
 
                     </div>
 
-                    {{-- TOMBOL TAMBAH KERANJANG --}}
-                    <div class="mt-8 space-y-3">
+                    {{-- TOMBOL --}}
+                    <div class="mt-6 space-y-3">
 
                         <button
                             type="submit"
-                            class="flex w-full items-center justify-center gap-3 rounded-full bg-[#665246] px-8 py-4 text-sm font-semibold text-white shadow-sm transition hover:-translate-y-0.5 hover:bg-[#292522]"
+                            class="flex w-full items-center justify-center gap-3 rounded-full bg-[#829FB4] px-8 py-4 text-sm font-semibold text-white shadow-sm transition hover:-translate-y-0.5 hover:bg-[#6E8CA2]"
                         >
 
                             <svg
@@ -543,12 +511,11 @@
 
                         </button>
 
-                        {{-- WHATSAPP --}}
                         <a
                             href="https://wa.me/6281266649126"
                             target="_blank"
                             rel="noopener noreferrer"
-                            class="block w-full rounded-full border border-[#806B57] px-8 py-4 text-center text-sm font-semibold text-[#665246] transition hover:bg-[#F1ECE3]"
+                            class="block w-full rounded-full border border-[#829FB4] px-8 py-4 text-center text-sm font-semibold text-[#536D80] transition hover:bg-[#EAF2F6]"
                         >
                             Konsultasi via WhatsApp
                         </a>
@@ -556,26 +523,6 @@
                     </div>
 
                 </form>
-
-                {{-- INFORMASI TAMBAHAN --}}
-                <div class="mt-7 border-t border-[#E6DED2] pt-6">
-
-                    <div class="flex items-center gap-3 text-sm text-[#81766B]">
-                        <span class="text-[#A1876C]">✦</span>
-                        Pilihan ukuran standar dan custom
-                    </div>
-
-                    <div class="mt-3 flex items-center gap-3 text-sm text-[#81766B]">
-                        <span class="text-[#A1876C]">✦</span>
-                        Koleksi pilihan Sya's Costura
-                    </div>
-
-                    <div class="mt-3 flex items-center gap-3 text-sm text-[#81766B]">
-                        <span class="text-[#A1876C]">✦</span>
-                        Detail pesanan dapat diperiksa di keranjang
-                    </div>
-
-                </div>
 
             </div>
 
@@ -585,9 +532,7 @@
 
 </div>
 
-{{-- ================================================= --}}
 {{-- JAVASCRIPT GALERI DAN UKURAN --}}
-{{-- ================================================= --}}
 
 <script>
     const productImages = @json($galleryImages);
@@ -623,10 +568,10 @@
 
         document.querySelectorAll('[data-thumbnail]').forEach((thumbnail, index) => {
             if (index === currentSlide) {
-                thumbnail.classList.add('border-[#806B57]');
+                thumbnail.classList.add('border-[#829FB4]');
                 thumbnail.classList.remove('border-transparent', 'opacity-70');
             } else {
-                thumbnail.classList.remove('border-[#806B57]');
+                thumbnail.classList.remove('border-[#829FB4]');
                 thumbnail.classList.add('border-transparent', 'opacity-70');
             }
         });

@@ -10,26 +10,14 @@ class CatalogController extends Controller
 {
     public function index(Request $request)
     {
-        $collections = [
-            'woman' => 'Woman',
-            'men' => 'Men',
-            'kids' => 'Kids',
-            'family' => 'Family',
-        ];
-
-        $collection = $request->query('collection', 'woman');
-
-        if (!array_key_exists($collection, $collections)) {
-            $collection = 'woman';
-        }
-
-        $categories = Category::where('collection', $collection)
+        // Semua produk berada dalam satu koleksi.
+        $categories = Category::where('collection', 'all')
             ->orderBy('name')
             ->get();
 
         $services = Service::with('category')
-            ->whereHas('category', function ($query) use ($collection) {
-                $query->where('collection', $collection);
+            ->whereHas('category', function ($query) {
+                $query->where('collection', 'all');
             })
             ->when($request->filled('q'), function ($query) use ($request) {
                 $search = $request->q;
@@ -50,9 +38,7 @@ class CatalogController extends Controller
 
         return view('catalog.index', compact(
             'services',
-            'categories',
-            'collections',
-            'collection'
+            'categories'
         ));
     }
 

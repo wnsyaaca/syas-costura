@@ -86,7 +86,7 @@
 
     <div class="auth-divider"></div>
 
-    <p style="text-align:center; color:#806B57; font-size:13px;">
+    <p style="text-align:center; color:#687783; font-size:13px;">
         Don't have an account?
         <a href="{{ route('register') }}" class="auth-link" style="font-weight:700;">
             Create Account
