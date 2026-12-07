@@ -143,7 +143,7 @@
 
 .sc-hero-wrap {
     width: min(1160px, calc(100% - 64px));
-    margin: 14px auto 0;
+    margin: 56px auto 0;
     border-radius: 22px;
     overflow: hidden;
 }
@@ -805,7 +805,7 @@
     }
 
     .sc-hero-wrap {
-        margin-top: 10px;
+        margin-top: 56px;
     }
 
     .sc-hero {

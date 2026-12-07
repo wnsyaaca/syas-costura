@@ -1,4 +1,10 @@
-﻿<a href="https://wa.me/6281266649126?text=Halo%20Sya's%20Costura,%20saya%20mau%20konsultasi%20jahit"
+﻿@php
+    $message = "Halo Sya's Costura! 👋\n\nSaya mengunjungi website Sya's Costura dan ingin konsultasi mengenai layanan jahit.\n\nBoleh saya mendapatkan informasi lebih lanjut mengenai model pakaian, pilihan bahan, ukuran, dan estimasi harga?\n\nTerima kasih! 💙";
+
+    $whatsappUrl = 'https://wa.me/6281266649126?text=' . urlencode($message);
+@endphp
+
+<a href="{{ $whatsappUrl }}"
    target="_blank"
    rel="noopener noreferrer"
    aria-label="Chat WhatsApp Sya's Costura"

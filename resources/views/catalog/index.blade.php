@@ -4,7 +4,7 @@
 
 @section('content')
 
-<div class="w-full min-w-0 px-4 py-8 sm:px-6 lg:px-8">
+<div class="w-full min-w-0 px-4 pt-6 pb-8 sm:px-6 lg:px-8">
 
     {{-- HEADER KATALOG --}}
     <section class="relative isolate w-full overflow-hidden rounded-[30px] bg-[#C8D8E9] px-6 py-12 md:px-12 md:py-16">
@@ -18,7 +18,6 @@
         <div class="absolute inset-0 -z-10 bg-gradient-to-r from-[#DCEAF5]/95 via-[#C9D9EC]/88 to-[#AEBFE0]/78"></div>
 
         <div class="relative z-10 mx-auto max-w-2xl text-center">
-
             <p class="text-[11px] font-semibold uppercase tracking-[0.35em] text-[#465C78]">
                 Y2K Mood • Your Style, Your Rules
             </p>
@@ -32,14 +31,11 @@
                 modern streetwear inspired by the Y2K era.
                 Find your next favorite look at Sya's Costura.
             </p>
-
         </div>
     </section>
 
-
     {{-- INTRO KOLEKSI --}}
     <section class="mt-12 text-center">
-
         <p class="text-[11px] font-semibold uppercase tracking-[0.25em] text-[#829FB4]">
             Find Your Next Look
         </p>
@@ -51,13 +47,10 @@
         <p class="mt-3 text-sm text-[#687783]">
             One collection, endless ways to express your style.
         </p>
-
     </section>
-
 
     {{-- SEARCH DAN FILTER --}}
     <section class="mt-14 w-full min-w-0">
-
         <div class="flex min-w-0 flex-col gap-5 md:flex-row md:items-end md:justify-between">
 
             <div>
@@ -76,7 +69,6 @@
                 action="{{ route('katalog') }}"
                 class="flex w-full min-w-0 gap-2 md:max-w-md"
             >
-
                 @if(request('category'))
                     <input
                         type="hidden"
@@ -99,15 +91,11 @@
                 >
                     Cari
                 </button>
-
             </form>
-
         </div>
-
 
         {{-- FILTER JENIS OUTFIT --}}
         <div class="mt-7 flex flex-wrap gap-3">
-
             <a
                 href="{{ route('katalog', request()->except('category', 'page')) }}"
                 class="rounded-full px-6 py-2.5 text-xs font-semibold transition
@@ -119,7 +107,6 @@
             </a>
 
             @foreach($categories as $c)
-
                 <a
                     href="{{ route('katalog', array_merge(request()->except('page'), ['category' => $c->slug])) }}"
                     class="rounded-full px-6 py-2.5 text-xs font-semibold transition
@@ -129,17 +116,12 @@
                 >
                     {{ $c->name }}
                 </a>
-
             @endforeach
-
         </div>
-
     </section>
-
 
     {{-- PRODUCT GRID --}}
     <section class="mt-10 w-full min-w-0">
-
         <div class="mb-6 flex items-center justify-between">
             <p class="text-xs text-[#687783]">
                 Menampilkan {{ $services->total() }} produk
@@ -147,17 +129,12 @@
         </div>
 
         <div class="grid w-full min-w-0 grid-cols-1 items-stretch gap-6 sm:grid-cols-2 lg:grid-cols-3">
-
             @forelse($services as $service)
-
                 <div class="h-full min-w-0">
                     @include('catalog._card', ['service' => $service])
                 </div>
-
             @empty
-
                 <div class="col-span-full rounded-[28px] border border-[#D5DEE5] bg-white px-6 py-16 text-center">
-
                     <div class="text-5xl text-[#829FB4]">
                         ✦
                     </div>
@@ -185,23 +162,17 @@
                     >
                         Lihat Semua Outfit
                     </a>
-
                 </div>
-
             @endforelse
-
         </div>
-
 
         {{-- PAGINATION --}}
         @if($services->hasPages())
             <div class="mt-12">
-               {{ $services->links('vendor.pagination.y2k') }}
+                {{ $services->links('vendor.pagination.y2k') }}
             </div>
         @endif
-
     </section>
-
 
     {{-- CLOSING BANNER --}}
     <section class="relative isolate my-20 w-full overflow-hidden rounded-[30px] px-6 py-14 text-center text-white md:px-12 md:py-16">
@@ -216,7 +187,6 @@
         <div class="absolute inset-0 -z-10 bg-gradient-to-r from-[#252B31]/90 via-[#35434D]/85 to-[#252B31]/90"></div>
 
         <div class="relative z-10">
-
             <p class="text-[11px] font-semibold uppercase tracking-[0.35em] text-[#B7D0E0]">
                 Made Especially for You
             </p>
@@ -236,9 +206,7 @@
             >
                 Explore Collection
             </a>
-
         </div>
-
     </section>
 
 </div>
