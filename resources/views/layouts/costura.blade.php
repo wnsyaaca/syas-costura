@@ -47,8 +47,27 @@
             display: none !important;
         }
 
+        /* RESET DASAR */
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+        }
+
         html {
             scroll-behavior: smooth;
+            width: 100%;
+            min-height: 100%;
+            margin: 0 !important;
+            padding: 0 !important;
+        }
+
+        html,
+        body {
+            width: 100%;
+            min-height: 100%;
+            margin: 0 !important;
+            padding: 0 !important;
         }
 
         body {
@@ -67,22 +86,27 @@
             border-color: #D5DEE5;
         }
 
-        a, button {
+        a,
+        button {
             -webkit-tap-highlight-color: transparent;
         }
 
-        /* =====================================================
-           NAVBAR
-        ===================================================== */
-
+        /* NAVBAR */
         .costura-navbar {
-            position: sticky;
-            top: 0;
+            position: relative !important;
+            top: auto !important;
+            left: auto !important;
             z-index: 40;
+            display: block;
             width: 100%;
+            min-height: 0;
+            margin: 0 !important;
+            padding: 0 !important;
+            transform: none !important;
             font-family: 'Montserrat', sans-serif !important;
             font-style: normal !important;
             background: rgba(255, 255, 255, 0.96) !important;
+            border: 0 !important;
             border-bottom: 1px solid #D5DEE5 !important;
             backdrop-filter: blur(14px);
             -webkit-backdrop-filter: blur(14px);
@@ -103,7 +127,6 @@
         }
 
         /* LOGO */
-
         .costura-navbar .costura-logo {
             display: inline-flex !important;
             align-items: center;
@@ -130,7 +153,6 @@
         }
 
         /* MENU */
-
         .costura-menu {
             display: flex;
             align-items: center;
@@ -171,8 +193,7 @@
             box-shadow: inset 0 0 0 1px rgba(130, 159, 180, 0.18);
         }
 
-        /* AREA AKUN DAN KERANJANG */
-
+        /* AKUN DAN KERANJANG */
         .costura-account {
             display: flex;
             align-items: center;
@@ -182,8 +203,6 @@
             font-size: 0.84rem;
             white-space: nowrap;
         }
-
-        /* KERANJANG */
 
         .costura-navbar .costura-cart {
             position: relative;
@@ -225,7 +244,6 @@
         }
 
         /* TOMBOL AKUN */
-
         .costura-navbar .costura-account-button,
         .costura-navbar .costura-login-button,
         .costura-navbar .costura-register-button {
@@ -283,8 +301,6 @@
             transform: translateY(-1px);
         }
 
-        /* DROPDOWN */
-
         .costura-navbar .costura-account form button {
             display: block;
             width: 100%;
@@ -293,8 +309,7 @@
             font-weight: 500 !important;
         }
 
-        /* FOOTER - DIPERTAHANKAN */
-
+        /* FOOTER */
         .costura-footer {
             background: var(--costura-sand);
             border-color: var(--costura-border);
@@ -306,7 +321,6 @@
         }
 
         /* TABLET */
-
         @media (min-width: 768px) and (max-width: 1023px) {
             .costura-nav {
                 column-gap: 0.65rem;
@@ -352,7 +366,6 @@
         }
 
         /* MOBILE */
-
         @media (max-width: 767px) {
             .costura-nav {
                 grid-template-columns: minmax(0, 1fr) auto;
@@ -389,7 +402,6 @@
 
     {{-- NAVBAR --}}
     <header class="costura-navbar">
-
         <nav class="costura-nav mx-auto max-w-6xl px-4 py-3 md:py-3.5">
 
             {{-- LOGO --}}
@@ -400,7 +412,6 @@
 
             {{-- MENU NAVIGASI --}}
             <div class="costura-menu hidden text-[#34343A] md:flex">
-
                 @php
                     $menu = [
                         [
@@ -438,12 +449,9 @@
 
                 @auth
                     @if (auth()->user()->role === 'admin')
-                        <a href="/admin">
-                            Admin
-                        </a>
+                        <a href="/admin">Admin</a>
                     @endif
                 @endauth
-
             </div>
 
             {{-- AKUN DAN KERANJANG --}}
@@ -453,7 +461,6 @@
                     $cartCount = collect(session('cart', []))->sum('quantity');
                 @endphp
 
-                {{-- KERANJANG --}}
                 <a
                     href="{{ route('cart.index') }}"
                     aria-label="Lihat keranjang belanja"
@@ -484,7 +491,6 @@
                 {{-- AKUN --}}
                 @auth
                     <div x-data="{ open: false }" class="relative">
-
                         <button
                             type="button"
                             @click="open = !open"
@@ -502,7 +508,6 @@
                         >
                             <form method="POST" action="{{ route('logout') }}">
                                 @csrf
-
                                 <button
                                     type="submit"
                                     class="w-full rounded-lg px-3 py-2 text-left text-[#34343A] transition hover:bg-[#EAF2F6]"
@@ -521,9 +526,7 @@
                         Daftar
                     </a>
                 @endauth
-
             </div>
-
         </nav>
     </header>
 
@@ -543,14 +546,11 @@
         @endif
 
         @yield('content')
-
     </main>
 
     {{-- FOOTER --}}
     <footer class="costura-footer mt-12 border-t">
-
         <div class="mx-auto max-w-6xl px-4 py-10">
-
             <div class="text-center">
 
                 <h2 class="costura-footer-logo text-2xl font-bold tracking-wide">
@@ -574,9 +574,7 @@
                 <p class="mt-6 text-xs text-[#687783]">
                     © {{ date('Y') }} Sya's Costura. All Rights Reserved.
                 </p>
-
             </div>
-
         </div>
     </footer>
 

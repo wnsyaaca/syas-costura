@@ -4,7 +4,6 @@ use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\CatalogController;
 use App\Http\Controllers\BookingController;
-use App\Http\Controllers\BookingCalendarController;
 use App\Http\Controllers\CheckoutController;
 use App\Http\Controllers\TrackingController;
 use App\Http\Controllers\CartController;
@@ -46,14 +45,7 @@ Route::delete('/keranjang/{key}', [CartController::class, 'destroy'])
 
 
 // ========================================
-// BOOKING FITTING
-// ========================================
-Route::get('/booking', [BookingCalendarController::class, 'index'])
-    ->name('booking.index');
-
-
-// ========================================
-// DASHBOARD
+// DASHBOARD PELANGGAN
 // ========================================
 Route::get('/dashboard', function () {
     return view('dashboard');
@@ -65,14 +57,7 @@ Route::get('/dashboard', function () {
 // ========================================
 Route::middleware('auth')->group(function () {
 
-    // BOOKING FITTING
-    Route::post('/booking', [BookingCalendarController::class, 'store'])
-        ->name('booking.calendar.store');
-
-
-    // ========================================
     // PEMESANAN SATU PRODUK LAMA
-    // ========================================
     Route::get('/checkout/pesan/{service}', [BookingController::class, 'create'])
         ->name('checkout.create');
 
@@ -80,9 +65,7 @@ Route::middleware('auth')->group(function () {
         ->name('checkout.store');
 
 
-    // ========================================
     // CHECKOUT KERANJANG ONLINE
-    // ========================================
     Route::get('/checkout/keranjang', [CartCheckoutController::class, 'create'])
         ->name('cart.checkout');
 
@@ -90,9 +73,7 @@ Route::middleware('auth')->group(function () {
         ->name('cart.checkout.store');
 
 
-    // ========================================
     // RIWAYAT CHECKOUT
-    // ========================================
     Route::get('/checkout', [CheckoutController::class, 'index'])
         ->name('checkout.index');
 
@@ -100,9 +81,7 @@ Route::middleware('auth')->group(function () {
         ->name('checkout.show');
 
 
-    // ========================================
     // TRACKING PESANAN
-    // ========================================
     Route::get('/tracking', [TrackingController::class, 'index'])
         ->name('tracking.index');
 
@@ -110,9 +89,7 @@ Route::middleware('auth')->group(function () {
         ->name('tracking.show');
 
 
-    // ========================================
     // PROFILE
-    // ========================================
     Route::get('/profile', [ProfileController::class, 'edit'])
         ->name('profile.edit');
 
@@ -128,9 +105,16 @@ Route::middleware('auth')->group(function () {
 // ========================================
 // ADMIN
 // ========================================
-Route::middleware(['auth', 'role:admin'])->get('/admin', function () {
-    return 'Halo Admin, middleware role berhasil.';
-});
+Route::middleware(['auth', 'role:admin'])
+    ->prefix('admin')
+    ->name('admin.')
+    ->group(function () {
+
+        Route::get('/', function () {
+            return view('admin.dashboard');
+        })->name('dashboard');
+
+    });
 
 
 // ========================================
