@@ -1,14 +1,22 @@
-<?php
+﻿<?php
+
+use Illuminate\Support\Facades\Route;
 
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\CatalogController;
 use App\Http\Controllers\BookingController;
+use App\Http\Controllers\BookingCalendarController;
 use App\Http\Controllers\CheckoutController;
 use App\Http\Controllers\TrackingController;
 use App\Http\Controllers\CartController;
 use App\Http\Controllers\CartCheckoutController;
-use Illuminate\Support\Facades\Route;
+
+use App\Http\Controllers\Admin\DashboardController;
+use App\Http\Controllers\Admin\OrderController;
+use App\Http\Controllers\Admin\PaymentController;
+use App\Http\Controllers\Admin\CustomerController;
+use App\Http\Controllers\Admin\CatalogController as AdminCatalogController;
 
 
 // ========================================
@@ -19,7 +27,7 @@ Route::get('/', [HomeController::class, 'index'])
 
 
 // ========================================
-// KATALOG
+// KATALOG CUSTOMER
 // ========================================
 Route::get('/katalog', [CatalogController::class, 'index'])
     ->name('katalog');
@@ -45,17 +53,31 @@ Route::delete('/keranjang/{key}', [CartController::class, 'destroy'])
 
 
 // ========================================
-// DASHBOARD PELANGGAN
+// BOOKING FITTING
+// ========================================
+Route::get('/booking', [BookingCalendarController::class, 'index'])
+    ->name('booking.index');
+
+
+// ========================================
+// DASHBOARD CUSTOMER
 // ========================================
 Route::get('/dashboard', function () {
     return view('dashboard');
-})->middleware(['auth', 'verified'])->name('dashboard');
+})
+    ->middleware(['auth', 'verified'])
+    ->name('dashboard');
 
 
 // ========================================
 // FITUR YANG MEMERLUKAN LOGIN
 // ========================================
 Route::middleware('auth')->group(function () {
+
+    // BOOKING FITTING
+    Route::post('/booking', [BookingCalendarController::class, 'store'])
+        ->name('booking.calendar.store');
+
 
     // PEMESANAN SATU PRODUK LAMA
     Route::get('/checkout/pesan/{service}', [BookingController::class, 'create'])
@@ -110,9 +132,66 @@ Route::middleware(['auth', 'role:admin'])
     ->name('admin.')
     ->group(function () {
 
-        Route::get('/', function () {
-            return view('admin.dashboard');
-        })->name('dashboard');
+        // DASHBOARD ADMIN
+        Route::get('/', [DashboardController::class, 'index'])
+            ->name('dashboard');
+
+
+        // ========================================
+        // PESANAN ADMIN
+        // ========================================
+
+        Route::get('/pesanan', [OrderController::class, 'index'])
+            ->name('orders.index');
+
+        Route::get('/pesanan/{order}', [OrderController::class, 'show'])
+            ->name('orders.show');
+
+        Route::patch('/pesanan/{order}', [OrderController::class, 'update'])
+            ->name('orders.update');
+
+
+        // ========================================
+        // PEMBAYARAN ADMIN
+        // ========================================
+        Route::get('/pembayaran', [PaymentController::class, 'index'])
+            ->name('payments.index');
+
+
+        // ========================================
+        // PELANGGAN ADMIN
+        // ========================================
+        Route::get('/pelanggan', [CustomerController::class, 'index'])
+            ->name('customers.index');
+
+
+        // ========================================
+        // KATALOG ADMIN
+        // ========================================
+
+        // Daftar produk
+        Route::get('/katalog', [AdminCatalogController::class, 'index'])
+            ->name('catalog.index');
+
+        // Form tambah produk
+        Route::get('/katalog/tambah', [AdminCatalogController::class, 'create'])
+            ->name('catalog.create');
+
+        // Simpan produk baru
+        Route::post('/katalog', [AdminCatalogController::class, 'store'])
+            ->name('catalog.store');
+
+        // Form edit produk
+        Route::get('/katalog/{service}/edit', [AdminCatalogController::class, 'edit'])
+            ->name('catalog.edit');
+
+        // Update produk
+        Route::put('/katalog/{service}', [AdminCatalogController::class, 'update'])
+            ->name('catalog.update');
+
+        // Hapus produk
+        Route::delete('/katalog/{service}', [AdminCatalogController::class, 'destroy'])
+            ->name('catalog.destroy');
 
     });
 

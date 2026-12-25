@@ -1,214 +1,185 @@
 ﻿@extends('layouts.costura')
 
-@section('title', "Katalog - Sya's Costura")
+@section('title', 'Katalog Koleksi - Sya\'s Costura')
 
 @section('content')
+<div class="min-h-screen bg-[#E8EDF1] pb-16">
 
-<div class="w-full min-w-0 px-4 pt-6 pb-8 sm:px-6 lg:px-8">
+    {{-- Header katalog --}}
+    <section class="relative overflow-hidden">
+        <div class="relative h-64 overflow-hidden sm:h-72">
+            <img
+                src="https://images.pexels.com/photos/7147600/pexels-photo-7147600.jpeg"
+                alt="Y2K fashion collection"
+                class="h-full w-full object-cover"
+            >
+            <div class="absolute inset-0 bg-[#C8D8E9]/65"></div>
 
-    {{-- HEADER KATALOG --}}
-    <section class="relative isolate w-full overflow-hidden rounded-[30px] bg-[#C8D8E9] px-6 py-12 md:px-12 md:py-16">
-
-        <img
-            src="https://images.pexels.com/photos/7147600/pexels-photo-7147600.jpeg?auto=compress&dpr=1&h=750&w=1260"
-            alt="Fashion atelier"
-            class="absolute inset-0 -z-20 h-full w-full object-cover object-center"
-        >
-
-        <div class="absolute inset-0 -z-10 bg-gradient-to-r from-[#DCEAF5]/95 via-[#C9D9EC]/88 to-[#AEBFE0]/78"></div>
-
-        <div class="relative z-10 mx-auto max-w-2xl text-center">
-            <p class="text-[11px] font-semibold uppercase tracking-[0.35em] text-[#465C78]">
-                Y2K Mood • Your Style, Your Rules
-            </p>
-
-            <h1 class="mt-5 font-serif text-3xl font-bold text-[#303847] md:text-5xl">
-                The Y2K Collection
-            </h1>
-
-            <p class="mt-5 text-sm leading-8 text-[#465467] md:text-base">
-                Explore statement pieces, playful silhouettes, and
-                modern streetwear inspired by the Y2K era.
-                Find your next favorite look at Sya's Costura.
-            </p>
+            <div class="absolute inset-0 flex flex-col items-center justify-center px-5 text-center">
+                <p class="text-xs font-semibold tracking-[0.35em] text-gray-700">
+                    DISCOVER OUR COLLECTION
+                </p>
+                <h1 class="mt-3 text-3xl font-semibold tracking-wide text-[#34343A] sm:text-5xl">
+                    Katalog Koleksi
+                </h1>
+                <p class="mt-3 max-w-lg text-sm text-gray-700">
+                    Find your style, express your own fashion era.
+                </p>
+            </div>
         </div>
     </section>
 
-    {{-- INTRO KOLEKSI --}}
-    <section class="mt-12 text-center">
-        <p class="text-[11px] font-semibold uppercase tracking-[0.25em] text-[#829FB4]">
-            Find Your Next Look
-        </p>
+    <div class="mx-auto max-w-6xl px-4 pt-10">
 
-        <h2 class="mt-2 font-serif text-2xl font-bold text-[#34343A] md:text-3xl">
-            Pick Your Main Character Outfit
-        </h2>
-
-        <p class="mt-3 text-sm text-[#687783]">
-            One collection, endless ways to express your style.
-        </p>
-    </section>
-
-    {{-- SEARCH DAN FILTER --}}
-    <section class="mt-14 w-full min-w-0">
-        <div class="flex min-w-0 flex-col gap-5 md:flex-row md:items-end md:justify-between">
-
+        {{-- Intro --}}
+        <div class="mb-8 flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
             <div>
-                <p class="text-[11px] font-semibold uppercase tracking-[0.25em] text-[#829FB4]">
-                    Explore the Edit
+                <p class="text-xs font-semibold tracking-[0.25em] text-[#829FB4]">
+                    SYA'S COSTURA COLLECTION
                 </p>
-
-                <h2 class="mt-2 font-serif text-2xl font-bold text-[#34343A] md:text-3xl">
-                    All Outfit Collection
+                <h2 class="mt-2 text-2xl font-semibold text-[#34343A]">
+                    Find Your Favorite Pieces
                 </h2>
+                <p class="mt-2 text-sm text-[#687783]">
+                    Explore our latest collection and discover your signature look.
+                </p>
             </div>
 
-            {{-- SEARCH --}}
-            <form
-                method="GET"
-                action="{{ route('katalog') }}"
-                class="flex w-full min-w-0 gap-2 md:max-w-md"
-            >
-                @if(request('category'))
-                    <input
-                        type="hidden"
-                        name="category"
-                        value="{{ request('category') }}"
-                    >
-                @endif
-
-                <input
-                    type="text"
-                    name="q"
-                    value="{{ request('q') }}"
-                    placeholder="Cari outfit favoritmu..."
-                    class="min-w-0 flex-1 rounded-full border border-[#D5DEE5] bg-white px-5 py-3.5 text-sm text-[#34343A] outline-none transition placeholder:text-[#8997A2] focus:border-[#829FB4] focus:ring-2 focus:ring-[#829FB4]/15"
-                >
-
-                <button
-                    type="submit"
-                    class="shrink-0 rounded-full bg-[#829FB4] px-7 py-3.5 text-sm font-semibold text-white transition hover:bg-[#6E8CA2]"
-                >
-                    Cari
-                </button>
-            </form>
+            <p class="text-sm text-[#687783]">
+                {{ $services->total() }} produk ditemukan
+            </p>
         </div>
 
-        {{-- FILTER JENIS OUTFIT --}}
-        <div class="mt-7 flex flex-wrap gap-3">
-            <a
-                href="{{ route('katalog', request()->except('category', 'page')) }}"
-                class="rounded-full px-6 py-2.5 text-xs font-semibold transition
-                {{ !request('category')
-                    ? 'bg-[#34343A] text-white shadow-sm'
-                    : 'border border-[#D5DEE5] bg-white text-[#536D80] hover:bg-[#EAF2F6]' }}"
+        {{-- Search and filter --}}
+        <form action="{{ route('katalog') }}" method="GET"
+              class="mb-8 flex flex-col gap-3 rounded-2xl bg-white p-4 shadow-sm sm:flex-row">
+
+            <input
+                type="text"
+                name="q"
+                value="{{ request('q') }}"
+                placeholder="Cari produk favorit..."
+                class="min-w-0 flex-1 rounded-xl border border-[#D5DEE5] bg-white px-4 py-3 text-sm text-[#34343A] outline-none transition focus:border-[#829FB4]"
             >
-                All Outfits
+
+            <select
+                name="category"
+                class="rounded-xl border border-[#D5DEE5] bg-white px-4 py-3 text-sm text-[#34343A] outline-none focus:border-[#829FB4]"
+            >
+                <option value="">Semua Kategori</option>
+                @foreach ($categories as $category)
+                    <option value="{{ $category->slug }}"
+                        @selected(request('category') == $category->slug)>
+                        {{ $category->name }}
+                    </option>
+                @endforeach
+            </select>
+
+            <button
+                type="submit"
+                class="rounded-xl bg-[#829FB4] px-6 py-3 text-sm font-semibold text-white transition hover:bg-[#6E8CA2]"
+            >
+                Cari
+            </button>
+
+            @if (request()->filled('q') || request()->filled('category'))
+                <a href="{{ route('katalog') }}"
+                   class="rounded-xl border border-[#D5DEE5] px-5 py-3 text-center text-sm font-medium text-[#687783] transition hover:bg-[#F5F8FA]">
+                    Reset
+                </a>
+            @endif
+        </form>
+
+        {{-- Category shortcuts --}}
+        <div class="mb-8 flex flex-wrap gap-2">
+            <a href="{{ route('katalog') }}"
+               class="rounded-full px-5 py-2 text-sm font-medium transition
+               {{ !request('category') ? 'bg-[#829FB4] text-white' : 'bg-white text-[#687783] hover:bg-[#DDE5EB]' }}">
+                All Collection
             </a>
 
-            @foreach($categories as $c)
-                <a
-                    href="{{ route('katalog', array_merge(request()->except('page'), ['category' => $c->slug])) }}"
-                    class="rounded-full px-6 py-2.5 text-xs font-semibold transition
-                    {{ request('category') === $c->slug
-                        ? 'bg-[#34343A] text-white shadow-sm'
-                        : 'border border-[#D5DEE5] bg-white text-[#536D80] hover:bg-[#EAF2F6]' }}"
-                >
-                    {{ $c->name }}
+            @foreach ($categories as $category)
+                <a href="{{ route('katalog', ['category' => $category->slug]) }}"
+                   class="rounded-full px-5 py-2 text-sm font-medium transition
+                   {{ request('category') == $category->slug ? 'bg-[#829FB4] text-white' : 'bg-white text-[#687783] hover:bg-[#DDE5EB]' }}">
+                    {{ $category->name }}
                 </a>
             @endforeach
         </div>
-    </section>
 
-    {{-- PRODUCT GRID --}}
-    <section class="mt-10 w-full min-w-0">
-        <div class="mb-6 flex items-center justify-between">
-            <p class="text-xs text-[#687783]">
-                Menampilkan {{ $services->total() }} produk
-            </p>
-        </div>
+        {{-- Product grid --}}
+        <div class="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4 sm:gap-6">
 
-        <div class="grid w-full min-w-0 grid-cols-1 items-stretch gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            @forelse($services as $service)
-                <div class="h-full min-w-0">
-                    @include('catalog._card', ['service' => $service])
-                </div>
-            @empty
-                <div class="col-span-full rounded-[28px] border border-[#D5DEE5] bg-white px-6 py-16 text-center">
-                    <div class="text-5xl text-[#829FB4]">
-                        ✦
+            @forelse ($services as $service)
+                <a href="{{ route('katalog.show', $service) }}"
+                   class="group overflow-hidden rounded-2xl bg-white shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-md">
+
+                    <div class="relative h-52 overflow-hidden bg-[#EAF2F6] sm:h-64">
+                        @php
+                            $productImage = $service->image_path
+                                ?: ($service->gallery_images[0] ?? null);
+                        @endphp
+
+                        @if ($productImage)
+                            <img
+                                src="{{ asset('storage/' . $productImage) }}"
+                                alt="{{ $service->name }}"
+                                class="h-full w-full object-cover transition duration-500 group-hover:scale-105"
+                            >
+                        @else
+                            <div class="flex h-full items-center justify-center text-sm text-[#829FB4]">
+                                Sya's Costura
+                            </div>
+                        @endif
+
+                        <span class="absolute left-3 top-3 rounded-full bg-white/90 px-3 py-1 text-[10px] font-semibold tracking-wider text-[#687783]">
+                            Y2K COLLECTION
+                        </span>
                     </div>
 
-                    <h3 class="mt-5 font-serif text-2xl font-bold text-[#34343A]">
-                        @if(request('q'))
-                            Outfit Tidak Ditemukan
-                        @else
-                            Collection Coming Soon
-                        @endif
+                    <div class="p-3 sm:p-4">
+                        <p class="text-[10px] font-medium uppercase tracking-wider text-[#829FB4]">
+                            {{ $service->category?->name ?? 'Collection' }}
+                        </p>
+
+                        <h3 class="mt-1 line-clamp-2 text-sm font-semibold text-[#34343A] sm:text-base">
+                            {{ $service->name }}
+                        </h3>
+
+                        <p class="mt-2 text-sm font-semibold text-[#34343A]">
+                            Rp{{ number_format((float) $service->price, 0, ',', '.') }}
+                        </p>
+
+                        <p class="mt-3 text-xs font-semibold tracking-wide text-[#829FB4] transition group-hover:text-[#526F85]">
+                            VIEW DETAILS →
+                        </p>
+                    </div>
+                </a>
+
+            @empty
+                <div class="col-span-full rounded-2xl bg-white px-5 py-16 text-center">
+                    <h3 class="text-lg font-semibold text-[#34343A]">
+                        Produk belum ditemukan
                     </h3>
-
-                    <p class="mx-auto mt-3 max-w-md text-sm leading-7 text-[#687783]">
-                        @if(request('q'))
-                            Coba gunakan kata kunci pencarian yang berbeda.
-                        @else
-                            Kami sedang menyiapkan pilihan outfit terbaru
-                            untuk melengkapi fashion era kamu.
-                        @endif
+                    <p class="mt-2 text-sm text-[#687783]">
+                        Coba kata kunci atau kategori lainnya.
                     </p>
-
-                    <a
-                        href="{{ route('katalog') }}"
-                        class="mt-7 inline-block rounded-full bg-[#829FB4] px-7 py-3 text-sm font-semibold text-white transition hover:bg-[#6E8CA2]"
-                    >
-                        Lihat Semua Outfit
+                    <a href="{{ route('katalog') }}"
+                       class="mt-5 inline-flex rounded-full bg-[#829FB4] px-6 py-3 text-sm font-semibold text-white hover:bg-[#6E8CA2]">
+                        Lihat Semua Produk
                     </a>
                 </div>
             @endforelse
+
         </div>
 
-        {{-- PAGINATION --}}
-        @if($services->hasPages())
-            <div class="mt-12">
-                {{ $services->links('vendor.pagination.y2k') }}
+        {{-- Pagination --}}
+        @if ($services->hasPages())
+            <div class="mt-10">
+                {{ $services->onEachSide(1)->links() }}
             </div>
         @endif
-    </section>
 
-    {{-- CLOSING BANNER --}}
-    <section class="relative isolate my-20 w-full overflow-hidden rounded-[30px] px-6 py-14 text-center text-white md:px-12 md:py-16">
-
-        <img
-            src="https://images.pexels.com/photos/7147646/pexels-photo-7147646.jpeg?auto=compress&cs=tinysrgb&w=1600"
-            alt="Penjahit sedang menjahit kain di atelier"
-            class="absolute inset-0 -z-20 h-full w-full object-cover object-center"
-            loading="lazy"
-        >
-
-        <div class="absolute inset-0 -z-10 bg-gradient-to-r from-[#252B31]/90 via-[#35434D]/85 to-[#252B31]/90"></div>
-
-        <div class="relative z-10">
-            <p class="text-[11px] font-semibold uppercase tracking-[0.35em] text-[#B7D0E0]">
-                Made Especially for You
-            </p>
-
-            <h2 class="mt-5 font-serif text-2xl font-bold text-white md:text-4xl">
-                Your Style. Your Own Era.
-            </h2>
-
-            <p class="mx-auto mt-4 max-w-xl text-sm leading-8 text-white/85">
-                Temukan outfit yang mencerminkan gaya dan kepribadianmu.
-                Pilih model favorit dan wujudkan melalui Sya's Costura.
-            </p>
-
-            <a
-                href="{{ route('katalog') }}"
-                class="mt-8 inline-block rounded-full bg-[#EAF2F6] px-8 py-3.5 text-sm font-semibold text-[#34343A] transition hover:-translate-y-1 hover:bg-[#D5E4ED]"
-            >
-                Explore Collection
-            </a>
-        </div>
-    </section>
-
+    </div>
 </div>
-
 @endsection
