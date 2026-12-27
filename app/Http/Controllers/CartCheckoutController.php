@@ -9,8 +9,6 @@ use App\Models\Service;
 use App\Models\Size;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\Validator;
-use Illuminate\Validation\Rule;
 use Illuminate\Support\Str;
 
 class CartCheckoutController extends Controller
@@ -78,6 +76,7 @@ class CartCheckoutController extends Controller
 
     /**
      * Simpan pesanan dari keranjang.
+     * Pembayaran wajib lunas melalui transfer BRI.
      */
     public function store(Request $request)
     {
@@ -87,10 +86,6 @@ class CartCheckoutController extends Controller
             'full_address' => ['required', 'string'],
             'city' => ['required', 'string', 'max:255'],
             'postal_code' => ['required', 'string', 'max:10'],
-            'payment_type' => [
-                'required',
-                Rule::in(['dp', 'full']),
-            ],
         ]);
 
         $cart = session()->get('cart', []);
@@ -157,8 +152,7 @@ class CartCheckoutController extends Controller
             $customer->address = $validated['full_address'];
             $customer->save();
 
-            // service_id dan size_id wajib di tabel orders.
-            // Detail ukuran sebenarnya tetap disimpan per produk.
+            // Data ukuran umum pesanan keranjang.
             $firstService = $services->get(
                 $cart[array_key_first($cart)]['service_id']
             );
@@ -171,14 +165,7 @@ class CartCheckoutController extends Controller
             $size->measurement_unit = 'cm';
             $size->save();
 
-            // Perhitungan pembayaran.
-            $dpAmount = $validated['payment_type'] === 'dp'
-                ? $totalPrice * 0.5
-                : $totalPrice;
-
-            $remainingAmount = $totalPrice - $dpAmount;
-
-            // Buat pesanan utama.
+            // Pembayaran selalu 100%.
             $order = Order::create([
                 'code' => 'SC-' . strtoupper(Str::random(10)),
                 'customer_id' => $customer->id,
@@ -186,10 +173,17 @@ class CartCheckoutController extends Controller
                 'size_id' => $size->id,
                 'fabric_id' => null,
                 'total_price' => $totalPrice,
-                'payment_type' => $validated['payment_type'],
-                'dp_amount' => $dpAmount,
-                'remaining_amount' => $remainingAmount,
+
+                'payment_type' => 'full',
+                'dp_amount' => $totalPrice,
+                'remaining_amount' => 0,
+
+                // QRIS sementara dinonaktifkan.
+                'payment_method' => 'bank_transfer',
+
+                // Menunggu verifikasi admin.
                 'payment_status' => 'unpaid',
+
                 'fulfillment_type' => 'delivery',
                 'status' => 'Pending',
             ]);
@@ -232,11 +226,14 @@ class CartCheckoutController extends Controller
             return $order;
         });
 
-        // Kosongkan keranjang setelah pesanan berhasil disimpan.
+        // Kosongkan keranjang setelah pesanan berhasil dibuat.
         session()->forget('cart');
 
         return redirect()
             ->route('checkout.show', $order->code)
-            ->with('success', 'Pesanan berhasil dibuat. Silakan periksa detail pesanan.');
+            ->with(
+                'success',
+                'Pesanan berhasil dibuat. Silakan transfer sesuai total pembayaran dan unggah bukti transfer.'
+            );
     }
 }

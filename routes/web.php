@@ -5,7 +5,6 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\CatalogController;
-use App\Http\Controllers\BookingController;
 use App\Http\Controllers\BookingCalendarController;
 use App\Http\Controllers\CheckoutController;
 use App\Http\Controllers\TrackingController;
@@ -79,14 +78,6 @@ Route::middleware('auth')->group(function () {
         ->name('booking.calendar.store');
 
 
-    // PEMESANAN SATU PRODUK LAMA
-    Route::get('/checkout/pesan/{service}', [BookingController::class, 'create'])
-        ->name('checkout.create');
-
-    Route::post('/checkout/pesan/{service}', [BookingController::class, 'store'])
-        ->name('checkout.store');
-
-
     // CHECKOUT KERANJANG ONLINE
     Route::get('/checkout/keranjang', [CartCheckoutController::class, 'create'])
         ->name('cart.checkout');
@@ -101,6 +92,11 @@ Route::middleware('auth')->group(function () {
 
     Route::get('/checkout/{code}', [CheckoutController::class, 'show'])
         ->name('checkout.show');
+
+
+    // UPLOAD BUKTI PEMBAYARAN
+    Route::post('/checkout/{code}/bukti-pembayaran', [CheckoutController::class, 'uploadPaymentProof'])
+        ->name('checkout.payment-proof.store');
 
 
     // TRACKING PESANAN
@@ -137,10 +133,7 @@ Route::middleware(['auth', 'role:admin'])
             ->name('dashboard');
 
 
-        // ========================================
         // PESANAN ADMIN
-        // ========================================
-
         Route::get('/pesanan', [OrderController::class, 'index'])
             ->name('orders.index');
 
@@ -151,45 +144,35 @@ Route::middleware(['auth', 'role:admin'])
             ->name('orders.update');
 
 
-        // ========================================
         // PEMBAYARAN ADMIN
-        // ========================================
         Route::get('/pembayaran', [PaymentController::class, 'index'])
             ->name('payments.index');
 
+        Route::patch('/pembayaran/{order}/verifikasi', [PaymentController::class, 'verify'])
+            ->name('payments.verify');
 
-        // ========================================
+
         // PELANGGAN ADMIN
-        // ========================================
         Route::get('/pelanggan', [CustomerController::class, 'index'])
             ->name('customers.index');
 
 
-        // ========================================
         // KATALOG ADMIN
-        // ========================================
-
-        // Daftar produk
         Route::get('/katalog', [AdminCatalogController::class, 'index'])
             ->name('catalog.index');
 
-        // Form tambah produk
         Route::get('/katalog/tambah', [AdminCatalogController::class, 'create'])
             ->name('catalog.create');
 
-        // Simpan produk baru
         Route::post('/katalog', [AdminCatalogController::class, 'store'])
             ->name('catalog.store');
 
-        // Form edit produk
         Route::get('/katalog/{service}/edit', [AdminCatalogController::class, 'edit'])
             ->name('catalog.edit');
 
-        // Update produk
         Route::put('/katalog/{service}', [AdminCatalogController::class, 'update'])
             ->name('catalog.update');
 
-        // Hapus produk
         Route::delete('/katalog/{service}', [AdminCatalogController::class, 'destroy'])
             ->name('catalog.destroy');
 

@@ -11,6 +11,18 @@ use Illuminate\Validation\Rule;
 
 class OrderController extends Controller
 {
+    private array $statuses = [
+        'Pending',
+        'Diproses',
+        'Sedang Dijahit',
+        'Pemeriksaan',
+        'Siap Dikirim',
+        'Dikirim',
+        'Pesanan Sampai',
+        'Selesai',
+        'Dibatalkan',
+    ];
+
     // DAFTAR PESANAN
     public function index(Request $request)
     {
@@ -44,69 +56,31 @@ class OrderController extends Controller
             'service',
             'orderItems',
             'shippingAddress',
-            'statusLogs',
+            'statusLogs.user',
         ]);
 
-        $statuses = [
-            'Pending',
-            'Diproses',
-            'Sedang Dijahit',
-            'Pemeriksaan',
-            'Siap Dikirim',
-            'Dikirim',
-            'Selesai',
-            'Dibatalkan',
-        ];
-
-        $paymentStatuses = [
-            'unpaid',
-            'dp_paid',
-            'paid',
-            'expired',
-        ];
+        $statuses = $this->statuses;
 
         return view('admin.orders.show', compact(
             'order',
-            'statuses',
-            'paymentStatuses'
+            'statuses'
         ));
     }
 
-    // UPDATE STATUS PESANAN DAN PEMBAYARAN
+    // UPDATE STATUS PESANAN
     public function update(Request $request, Order $order)
     {
         $validated = $request->validate([
             'status' => [
                 'required',
                 'string',
-                Rule::in([
-                    'Pending',
-                    'Diproses',
-                    'Sedang Dijahit',
-                    'Pemeriksaan',
-                    'Siap Dikirim',
-                    'Dikirim',
-                    'Selesai',
-                    'Dibatalkan',
-                ]),
+                Rule::in($this->statuses),
             ],
-
-            'payment_status' => [
-                'required',
-                Rule::in([
-                    'unpaid',
-                    'dp_paid',
-                    'paid',
-                    'expired',
-                ]),
-            ],
-
             'tracking_number' => [
                 'nullable',
                 'string',
                 'max:255',
             ],
-
             'note' => [
                 'nullable',
                 'string',
@@ -114,33 +88,80 @@ class OrderController extends Controller
             ],
         ]);
 
-        DB::transaction(function () use ($validated, $order) {
+        if ($order->status === 'Dibatalkan') {
+            return back()->with('error', 'Pesanan yang sudah dibatalkan tidak dapat diubah.');
+        }
 
-            $order->status = $validated['status'];
-            $order->payment_status = $validated['payment_status'];
-            $order->tracking_number = $validated['tracking_number'] ?? null;
+        $newStatus = $validated['status'];
 
-            // Catat waktu pembayaran pertama kali terkonfirmasi.
-            if (
-                in_array($validated['payment_status'], ['dp_paid', 'paid'])
-                && !$order->paid_at
-            ) {
-                $order->paid_at = now();
+        // Pesanan harus lunas sebelum mulai diproses.
+        $processingStatuses = [
+            'Diproses',
+            'Sedang Dijahit',
+            'Pemeriksaan',
+            'Siap Dikirim',
+            'Dikirim',
+            'Pesanan Sampai',
+            'Selesai',
+        ];
+
+        if (
+            in_array($newStatus, $processingStatuses, true)
+            && $order->payment_status !== 'paid'
+        ) {
+            return back()->with(
+                'error',
+                'Pesanan belum dapat diproses karena pembayaran belum diverifikasi.'
+            );
+        }
+
+        $trackingNumber = $validated['tracking_number']
+            ?? $order->tracking_number;
+
+        // Nomor resi wajib tersedia saat pesanan dikirim.
+        if (
+            $newStatus === 'Dikirim'
+            && $order->fulfillment_type === 'delivery'
+            && empty($trackingNumber)
+        ) {
+            return back()->with(
+                'error',
+                'Masukkan nomor resi sebelum mengubah status menjadi Dikirim.'
+            );
+        }
+
+        DB::transaction(function () use (
+            $validated,
+            $order,
+            $newStatus,
+            $trackingNumber
+        ) {
+            $lockedOrder = Order::whereKey($order->id)
+                ->lockForUpdate()
+                ->firstOrFail();
+
+            $previousStatus = $lockedOrder->status;
+
+            $lockedOrder->status = $newStatus;
+            $lockedOrder->tracking_number = $trackingNumber;
+            $lockedOrder->save();
+
+            $note = trim($validated['note'] ?? '');
+
+            if ($previousStatus !== $newStatus || $note !== '') {
+                OrderStatusLog::create([
+                    'order_id' => $lockedOrder->id,
+                    'user_id' => auth()->id(),
+                    'status' => $newStatus,
+                    'note' => $note !== ''
+                        ? $note
+                        : 'Status pesanan diperbarui menjadi ' . $newStatus . '.',
+                ]);
             }
-
-            $order->save();
-
-            // Simpan riwayat perubahan admin.
-            OrderStatusLog::create([
-                'order_id' => $order->id,
-                'user_id' => auth()->id(),
-                'status' => $order->status,
-                'note' => $validated['note'] ?? 'Pembaruan pesanan oleh admin.',
-            ]);
         });
 
         return redirect()
             ->route('admin.orders.show', $order)
-            ->with('success', 'Pesanan berhasil diperbarui.');
+            ->with('success', 'Status pesanan berhasil diperbarui.');
     }
 }

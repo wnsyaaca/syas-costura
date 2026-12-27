@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Order;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Storage;
 
 class CheckoutController extends Controller
 {
@@ -49,5 +50,55 @@ class CheckoutController extends Controller
         ->firstOrFail();
 
         return view('checkout.show', compact('order'));
+    }
+
+    /**
+     * Upload bukti pembayaran oleh pelanggan.
+     */
+    public function uploadPaymentProof(Request $request, string $code)
+    {
+        $order = Order::where('code', $code)
+            ->whereHas('customer', function ($query) use ($request) {
+                $query->where('user_id', $request->user()->id);
+            })
+            ->firstOrFail();
+
+        if ($order->payment_status === 'paid') {
+            return back()->with('error', 'Pembayaran pesanan ini sudah diverifikasi.');
+        }
+
+        if ($order->status === 'Dibatalkan') {
+            return back()->with('error', 'Pesanan yang sudah dibatalkan tidak dapat menerima bukti pembayaran.');
+        }
+
+        $validated = $request->validate([
+            'payment_proof' => [
+                'required',
+                'image',
+                'mimes:jpg,jpeg,png,webp',
+                'max:5120',
+            ],
+        ], [
+            'payment_proof.required' => 'Silakan pilih bukti pembayaran terlebih dahulu.',
+            'payment_proof.image' => 'File harus berupa gambar.',
+            'payment_proof.mimes' => 'Format bukti pembayaran harus JPG, JPEG, PNG, atau WEBP.',
+            'payment_proof.max' => 'Ukuran gambar maksimal 5 MB.',
+        ]);
+
+        // Hapus bukti lama jika pelanggan mengunggah ulang.
+        if ($order->payment_proof_path) {
+            Storage::disk('public')->delete($order->payment_proof_path);
+        }
+
+        // Simpan bukti pembayaran baru.
+        $path = $validated['payment_proof']->store('payment-proofs', 'public');
+
+        $order->update([
+            'payment_proof_path' => $path,
+        ]);
+
+        return redirect()
+            ->route('checkout.show', $order->code)
+            ->with('success', 'Bukti pembayaran berhasil diunggah. Silakan tunggu verifikasi admin.');
     }
 }

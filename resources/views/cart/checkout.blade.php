@@ -3,9 +3,9 @@
 @section('title', 'Checkout - Sya\'s Costura')
 
 @section('content')
+
 @php
     $formatRupiah = fn ($amount) => 'Rp ' . number_format((float) $amount, 0, ',', '.');
-    $dpAmount = $total * 0.5;
 @endphp
 
 <style>
@@ -15,15 +15,16 @@
         padding: 48px 22px 80px;
         color: #34343A;
     }
-    .checkout-heading {
-        margin-bottom: 34px;
-    }
+
+    .checkout-heading { margin-bottom: 34px; }
+
     .checkout-heading small {
         color: #829FB4;
         letter-spacing: 3px;
         font-size: 11px;
         text-transform: uppercase;
     }
+
     .checkout-heading h1 {
         font-family: Georgia, serif;
         font-size: clamp(30px, 5vw, 42px);
@@ -31,17 +32,20 @@
         margin: 10px 0;
         color: #34343A;
     }
+
     .checkout-heading p {
         color: #687783;
         margin: 0;
         font-size: 14px;
     }
+
     .checkout-layout {
         display: grid;
         grid-template-columns: minmax(0, 1.5fr) minmax(280px, .85fr);
         gap: 28px;
         align-items: start;
     }
+
     .checkout-panel {
         background: #FFFFFF;
         border: 1px solid #D5DEE5;
@@ -49,6 +53,7 @@
         padding: 26px;
         margin-bottom: 22px;
     }
+
     .checkout-panel h2 {
         font-family: Georgia, serif;
         font-size: 23px;
@@ -56,9 +61,9 @@
         margin: 0 0 22px;
         color: #34343A;
     }
-    .checkout-field {
-        margin-bottom: 18px;
-    }
+
+    .checkout-field { margin-bottom: 18px; }
+
     .checkout-field label {
         display: block;
         font-size: 13px;
@@ -66,6 +71,7 @@
         margin-bottom: 8px;
         color: #34343A;
     }
+
     .checkout-field input,
     .checkout-field textarea {
         width: 100%;
@@ -78,34 +84,39 @@
         background: #FFFFFF;
         outline: none;
     }
+
     .checkout-field input:focus,
     .checkout-field textarea:focus {
         border-color: #829FB4;
         box-shadow: 0 0 0 2px rgba(130,159,180,.15);
     }
+
     .checkout-field textarea {
         min-height: 105px;
         resize: vertical;
     }
+
     .checkout-field small {
         display: block;
         margin-top: 6px;
         color: #687783;
         font-size: 12px;
     }
+
     .checkout-product {
         display: flex;
         gap: 15px;
         padding: 16px 0;
         border-bottom: 1px solid #D5DEE5;
     }
-    .checkout-product:first-of-type {
-        padding-top: 0;
-    }
+
+    .checkout-product:first-of-type { padding-top: 0; }
+
     .checkout-product:last-child {
         border-bottom: 0;
         padding-bottom: 0;
     }
+
     .checkout-product img {
         width: 82px;
         height: 105px;
@@ -114,59 +125,64 @@
         background: #EAF2F6;
         flex-shrink: 0;
     }
+
     .checkout-product-info {
         flex: 1;
         min-width: 0;
     }
+
     .checkout-product-info h3 {
         font-size: 15px;
         font-weight: 600;
         margin: 2px 0 7px;
         color: #34343A;
     }
+
     .checkout-product-info p {
         color: #687783;
         font-size: 12px;
         margin: 4px 0;
     }
+
     .checkout-product-price {
         font-size: 13px;
         font-weight: 600;
         margin-top: 9px;
         color: #536D80;
     }
+
     .payment-option {
         display: flex;
         gap: 12px;
         align-items: flex-start;
         padding: 15px;
-        border: 1px solid #D5DEE5;
+        border: 1px solid #829FB4;
         border-radius: 8px;
-        margin-bottom: 12px;
-        cursor: pointer;
-    }
-    .payment-option:has(input:checked) {
-        border-color: #829FB4;
         background: #EAF2F6;
     }
+
     .payment-option input {
         margin-top: 4px;
         accent-color: #829FB4;
     }
+
     .payment-option strong {
         display: block;
         font-size: 14px;
         margin-bottom: 4px;
         color: #34343A;
     }
+
     .payment-option span {
         color: #687783;
         font-size: 12px;
     }
+
     .checkout-summary {
         position: sticky;
         top: 24px;
     }
+
     .summary-line {
         display: flex;
         justify-content: space-between;
@@ -175,9 +191,9 @@
         font-size: 14px;
         color: #687783;
     }
-    .summary-line strong {
-        color: #34343A;
-    }
+
+    .summary-line strong { color: #34343A; }
+
     .summary-total {
         border-top: 1px solid #D5DEE5;
         padding-top: 18px;
@@ -186,9 +202,9 @@
         font-size: 17px;
         font-weight: 700;
     }
-    .summary-total strong {
-        color: #536D80;
-    }
+
+    .summary-total strong { color: #536D80; }
+
     .checkout-note {
         background: #EAF2F6;
         border-radius: 8px;
@@ -198,6 +214,7 @@
         line-height: 1.7;
         margin: 18px 0;
     }
+
     .checkout-submit {
         width: 100%;
         border: 0;
@@ -210,9 +227,9 @@
         cursor: pointer;
         transition: background .2s;
     }
-    .checkout-submit:hover {
-        background: #6E8CA2;
-    }
+
+    .checkout-submit:hover { background: #6E8CA2; }
+
     .checkout-back {
         display: block;
         text-align: center;
@@ -221,32 +238,28 @@
         font-size: 13px;
         margin-top: 16px;
     }
-    .checkout-back:hover {
-        color: #536D80;
-    }
+
+    .checkout-back:hover { color: #536D80; }
+
     .checkout-error {
         color: #A33B32;
         font-size: 12px;
         margin-top: 6px;
     }
+
     @media(max-width: 760px) {
-        .checkout-layout {
-            grid-template-columns: 1fr;
-        }
-        .checkout-summary {
-            position: static;
-        }
-        .checkout-panel {
-            padding: 20px;
-        }
+        .checkout-layout { grid-template-columns: 1fr; }
+        .checkout-summary { position: static; }
+        .checkout-panel { padding: 20px; }
     }
 </style>
 
 <div class="checkout-page">
+
     <div class="checkout-heading">
         <small>Sya's Costura</small>
         <h1>Checkout</h1>
-        <p>Lengkapi informasi penerima untuk menyelesaikan pesanan online kamu.</p>
+        <p>Lengkapi informasi penerima untuk menyelesaikan pesanan kamu.</p>
     </div>
 
     @if(session('error'))
@@ -270,6 +283,7 @@
         @csrf
 
         <div class="checkout-layout">
+
             <div>
                 <section class="checkout-panel">
                     <h2>Informasi Penerima</h2>
@@ -358,37 +372,23 @@
                     <label class="payment-option">
                         <input
                             type="radio"
-                            name="payment_type"
-                            value="dp"
-                            {{ old('payment_type', 'dp') === 'dp' ? 'checked' : '' }}
+                            name="payment_method"
+                            value="bank_transfer"
+                            checked
                             required
                         >
                         <span>
-                            <strong>DP 50%</strong>
-                            Bayar uang muka {{ $formatRupiah($dpAmount) }} terlebih dahulu.
+                            <strong>Transfer Bank BRI</strong>
+                            Transfer pembayaran lunas ke rekening Sya's Costura.
                         </span>
                     </label>
-
-                    <label class="payment-option">
-                        <input
-                            type="radio"
-                            name="payment_type"
-                            value="full"
-                            {{ old('payment_type') === 'full' ? 'checked' : '' }}
-                            required
-                        >
-                        <span>
-                            <strong>Bayar Lunas</strong>
-                            Bayar seluruh total pesanan {{ $formatRupiah($total) }}.
-                        </span>
-                    </label>
-
-                    @error('payment_type')
-                        <div class="checkout-error">{{ $message }}</div>
-                    @enderror
 
                     <div class="checkout-note">
-                        Informasi rekening atau metode pembayaran akan dikonfirmasi oleh admin Sya's Costura setelah pesanan dibuat. Biaya pengiriman juga akan diinformasikan secara terpisah.
+                        Pembayaran dilakukan lunas sebesar total pesanan.
+                        Setelah pesanan dibuat, informasi rekening akan ditampilkan
+                        pada halaman detail pesanan. Kamu dapat mengunggah bukti
+                        transfer untuk diperiksa admin. Pesanan mulai diproses
+                        setelah pembayaran diverifikasi.
                     </div>
                 </section>
             </div>
@@ -451,7 +451,7 @@
                     </div>
 
                     <div class="summary-line summary-total">
-                        <span>Total Pesanan</span>
+                        <span>Total Pembayaran</span>
                         <strong>{{ $formatRupiah($total) }}</strong>
                     </div>
 
@@ -460,10 +460,11 @@
                     </button>
 
                     <a href="{{ route('cart.index') }}" class="checkout-back">
-                        ← Kembali ke Keranjang
+                        Kembali ke Keranjang
                     </a>
                 </section>
             </aside>
+
         </div>
     </form>
 </div>
