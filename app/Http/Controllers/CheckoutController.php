@@ -4,7 +4,6 @@ namespace App\Http\Controllers;
 
 use App\Models\Order;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Storage;
 
 class CheckoutController extends Controller
 {
@@ -67,8 +66,16 @@ class CheckoutController extends Controller
             return back()->with('error', 'Pembayaran pesanan ini sudah diverifikasi.');
         }
 
-        if ($order->status === 'Dibatalkan') {
+        if (strtolower($order->status ?? '') === 'dibatalkan') {
             return back()->with('error', 'Pesanan yang sudah dibatalkan tidak dapat menerima bukti pembayaran.');
+        }
+
+        // Bukti pembayaran hanya boleh diunggah satu kali.
+        if (!empty($order->payment_proof_path)) {
+            return back()->with(
+                'error',
+                'Bukti pembayaran sudah berhasil diunggah. Silakan tunggu verifikasi admin.'
+            );
         }
 
         $validated = $request->validate([
@@ -85,14 +92,10 @@ class CheckoutController extends Controller
             'payment_proof.max' => 'Ukuran gambar maksimal 5 MB.',
         ]);
 
-        // Hapus bukti lama jika pelanggan mengunggah ulang.
-        if ($order->payment_proof_path) {
-            Storage::disk('public')->delete($order->payment_proof_path);
-        }
-
-        // Simpan bukti pembayaran baru.
+        // Simpan bukti pembayaran.
         $path = $validated['payment_proof']->store('payment-proofs', 'public');
 
+        // Status pembayaran tetap menunggu verifikasi admin.
         $order->update([
             'payment_proof_path' => $path,
         ]);

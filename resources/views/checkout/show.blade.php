@@ -168,7 +168,7 @@
                     <strong class="text-[#34343A]">
                         {{ $isPaid
                             ? 'Sudah Dibayar'
-                            : ($hasProof ? 'Menunggu Verifikasi' : 'Menunggu Pembayaran') }}
+                            : ($hasProof ? 'Menunggu Verifikasi Admin' : 'Menunggu Pembayaran') }}
                     </strong>
                 </p>
             </div>
@@ -232,38 +232,47 @@
                     </h3>
 
                     @if($isPaid)
+
                         <div class="rounded-xl bg-[#EAF2F6] p-4 text-sm text-[#536D80]">
                             Pembayaran kamu sudah diverifikasi. Terima kasih!
                         </div>
 
                     @elseif($isCancelled)
+
                         <div class="rounded-xl bg-red-50 p-4 text-sm text-red-700">
                             Pesanan ini sudah dibatalkan. Upload bukti pembayaran tidak tersedia.
                         </div>
 
-                    @else
-                        @if($hasProof)
-                            <div class="rounded-xl bg-[#EAF2F6] p-4 mb-4">
-                                <p class="text-sm font-medium text-[#536D80] mb-3">
-                                    Bukti pembayaran berhasil diunggah.
+                    @elseif($hasProof)
+
+                        <div class="rounded-xl bg-[#EAF2F6] p-4">
+                            <p class="text-sm font-medium text-[#536D80] mb-3">
+                                Bukti pembayaran berhasil diunggah.
+                            </p>
+
+                            <a href="{{ asset('storage/' . $order->payment_proof_path) }}"
+                               target="_blank"
+                               rel="noopener noreferrer"
+                               class="block">
+                                <img
+                                    src="{{ asset('storage/' . $order->payment_proof_path) }}"
+                                    alt="Bukti pembayaran"
+                                    class="max-h-72 rounded-lg border border-[#D5DEE5] object-contain bg-white"
+                                >
+                            </a>
+
+                            <div class="mt-4 rounded-lg bg-white p-3">
+                                <p class="text-sm font-semibold text-[#536D80]">
+                                    Menunggu Verifikasi Admin
                                 </p>
 
-                                <a href="{{ asset('storage/' . $order->payment_proof_path) }}"
-                                   target="_blank"
-                                   class="block">
-                                    <img
-                                        src="{{ asset('storage/' . $order->payment_proof_path) }}"
-                                        alt="Bukti pembayaran"
-                                        class="max-h-72 rounded-lg border border-[#D5DEE5] object-contain bg-white"
-                                    >
-                                </a>
-
-                                <p class="text-xs text-[#687783] mt-3">
-                                    Bukti pembayaran sedang menunggu verifikasi admin.
-                                    Kamu masih bisa mengunggah bukti baru jika diperlukan.
+                                <p class="text-xs text-[#687783] mt-1">
+                                    Bukti pembayaran kamu sudah diterima. Silakan tunggu admin memeriksa dan memverifikasi pembayaran.
                                 </p>
                             </div>
-                        @endif
+                        </div>
+
+                    @else
 
                         <form
                             action="{{ route('checkout.payment-proof.store', $order->code) }}"
@@ -275,7 +284,7 @@
 
                             <div>
                                 <label for="payment_proof" class="block text-sm font-medium text-[#34343A] mb-2">
-                                    {{ $hasProof ? 'Ganti Bukti Pembayaran' : 'Pilih Foto Bukti Transfer' }}
+                                    Pilih Foto Bukti Transfer
                                 </label>
 
                                 <input
@@ -296,9 +305,10 @@
                                 type="submit"
                                 class="w-full py-3 rounded-xl bg-[#829FB4] text-white font-medium hover:bg-[#6E8CA2] transition"
                             >
-                                {{ $hasProof ? 'Unggah Ulang Bukti Pembayaran' : 'Unggah Bukti Pembayaran' }}
+                                Unggah Bukti Pembayaran
                             </button>
                         </form>
+
                     @endif
                 </div>
             </div>

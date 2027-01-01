@@ -5,33 +5,19 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>@yield('title', "Sya's Costura")</title>
 
+    @vite(['resources/css/app.css', 'resources/js/app.js'])
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Cormorant+Garamond:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
-    <script defer src="https://cdn.jsdelivr.net/npm/@alpinejs@3.x.x/dist/cdn.min.js"></script>
-
-    <style type="text/tailwindcss">
-        @theme {
-            --color-brand: #34343A;
-            --color-brand-dark: #25252B;
-            --color-blush: #E8EDF1;
-            --color-denim: #829FB4;
-            --color-mocha: #829FB4;
-            --color-sand: #DDE5EB;
-
-            --font-sans: 'Montserrat', sans-serif;
-            --font-serif: 'Cormorant Garamond', Georgia, serif;
-        }
-    </style>
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
 
     <style>
         :root {
             --costura-espresso: #34343A;
             --costura-dark: #25252B;
-            --costura-mocha: #829FB4;
             --costura-denim: #829FB4;
             --costura-denim-hover: #6E8CA2;
             --costura-denim-light: #EAF2F6;
@@ -47,7 +33,6 @@
             display: none !important;
         }
 
-        /* RESET DASAR */
         *,
         *::before,
         *::after {
@@ -105,7 +90,7 @@
             transform: none !important;
             font-family: 'Montserrat', sans-serif !important;
             font-style: normal !important;
-            background: rgba(255, 255, 255, 0.96) !important;
+            background: rgba(255, 255, 255, 0.97) !important;
             border: 0 !important;
             border-bottom: 1px solid #D5DEE5 !important;
             backdrop-filter: blur(14px);
@@ -198,9 +183,9 @@
             display: flex;
             align-items: center;
             justify-self: end;
-            gap: 0.65rem;
+            gap: 0.55rem;
             font-family: 'Montserrat', sans-serif !important;
-            font-size: 0.84rem;
+            font-size: 0.82rem;
             white-space: nowrap;
         }
 
@@ -209,8 +194,8 @@
             display: inline-flex !important;
             align-items: center;
             justify-content: center;
-            width: 39px;
-            height: 39px;
+            width: 36px;
+            height: 36px;
             flex-shrink: 0;
             padding: 0;
             border-radius: 50%;
@@ -250,36 +235,38 @@
             display: inline-flex !important;
             align-items: center;
             justify-content: center;
-            min-height: 39px;
-            border-radius: 9999px;
-            padding: 0.5rem 1.05rem;
+            min-height: 34px;
+            border-radius: 999px;
+            padding: 0.4rem 0.85rem;
             font-family: 'Montserrat', sans-serif !important;
-            font-size: 0.82rem !important;
+            font-size: 0.76rem !important;
             font-weight: 600 !important;
-            letter-spacing: 0.005em;
+            letter-spacing: 0;
             line-height: 1;
             white-space: nowrap;
             cursor: pointer;
-            transition: background-color .22s ease, color .22s ease, border-color .22s ease, transform .22s ease, box-shadow .22s ease;
+            transition: all .2s ease;
         }
 
         .costura-navbar .costura-account-button {
-            background: #829FB4 !important;
-            color: #FFFFFF !important;
-            border: 1px solid #829FB4 !important;
-            box-shadow: 0 2px 7px rgba(52, 52, 58, .08);
+            background: transparent !important;
+            color: #536D80 !important;
+            border: 1px solid transparent !important;
+            box-shadow: none !important;
+            padding-left: 0.65rem;
+            padding-right: 0.65rem;
         }
 
         .costura-navbar .costura-account-button:hover {
-            background: #6E8CA2 !important;
-            border-color: #6E8CA2 !important;
-            transform: translateY(-1px);
+            color: #536D80 !important;
+            background: #EAF2F6 !important;
+            border-color: #EAF2F6 !important;
         }
 
         .costura-navbar .costura-login-button {
-            border: 1px solid #C5D3DE !important;
+            border: 1px solid #D5DEE5 !important;
             background: #FFFFFF !important;
-            color: #34343A !important;
+            color: #53616C !important;
         }
 
         .costura-navbar .costura-login-button:hover {
@@ -292,21 +279,23 @@
             border: 1px solid #829FB4 !important;
             background: #829FB4 !important;
             color: #FFFFFF !important;
-            box-shadow: 0 2px 7px rgba(52, 52, 58, .08);
         }
 
         .costura-navbar .costura-register-button:hover {
-            border-color: #6E8CA2 !important;
             background: #6E8CA2 !important;
-            transform: translateY(-1px);
+            border-color: #6E8CA2 !important;
+        }
+
+        .costura-navbar .costura-account form {
+            margin: 0;
+            padding: 0;
         }
 
         .costura-navbar .costura-account form button {
-            display: block;
-            width: 100%;
+            width: auto;
             font-family: 'Montserrat', sans-serif !important;
-            font-size: 0.82rem !important;
-            font-weight: 500 !important;
+            font-size: 0.76rem !important;
+            font-weight: 600 !important;
         }
 
         /* FOOTER */
@@ -320,7 +309,182 @@
             color: var(--costura-espresso);
         }
 
-        /* TABLET */
+        /* POPUP NOTIFIKASI */
+        .costura-toast {
+            position: fixed !important;
+            top: 24px !important;
+            right: 24px !important;
+            left: auto !important;
+            z-index: 2147483647 !important;
+
+            display: flex;
+            align-items: flex-start;
+            gap: 14px;
+
+            width: min(390px, calc(100vw - 32px));
+            padding: 19px 20px 17px;
+
+            background: rgba(255, 255, 255, 0.98);
+            border: 1px solid #DCE6ED;
+            border-radius: 17px;
+
+            box-shadow:
+                0 18px 50px rgba(37, 37, 43, 0.16),
+                0 3px 10px rgba(37, 37, 43, 0.06);
+
+            font-family: 'Montserrat', sans-serif;
+
+            opacity: 0;
+            transform: translate3d(0, -16px, 0);
+            pointer-events: none;
+
+            transition:
+                opacity .35s ease,
+                transform .35s ease;
+        }
+
+        .costura-toast.toast-visible {
+            opacity: 1;
+            transform: translate3d(0, 0, 0);
+            pointer-events: auto;
+        }
+
+        .costura-toast.toast-hiding {
+            opacity: 0;
+            transform: translate3d(0, -12px, 0);
+            pointer-events: none;
+        }
+
+        .costura-toast-icon {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex: 0 0 40px;
+
+            width: 40px;
+            height: 40px;
+
+            color: #536D80;
+            background: #EAF2F6;
+            border: 1px solid #D5E4ED;
+            border-radius: 50%;
+        }
+
+        .costura-toast-content {
+            flex: 1;
+            min-width: 0;
+            padding-top: 1px;
+        }
+
+        .costura-toast-heading {
+            margin: 0 0 5px;
+            color: #34343A;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 0.055em;
+            text-transform: uppercase;
+        }
+
+        .costura-toast-message {
+            margin: 0;
+            color: #687783;
+            font-size: 12px;
+            font-weight: 500;
+            line-height: 1.65;
+            overflow-wrap: anywhere;
+        }
+
+        .costura-toast-close {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex: 0 0 25px;
+
+            width: 25px;
+            height: 25px;
+            padding: 0;
+
+            border: 0;
+            border-radius: 50%;
+            background: transparent;
+            color: #91A1AD;
+
+            font-size: 19px;
+            line-height: 1;
+            cursor: pointer;
+
+            transition: background .2s ease, color .2s ease;
+        }
+
+        .costura-toast-close:hover {
+            background: #EAF2F6;
+            color: #34343A;
+        }
+
+        .costura-toast-progress {
+            position: absolute;
+            bottom: 0;
+            left: 17px;
+            right: 17px;
+            height: 2px;
+            overflow: hidden;
+            border-radius: 5px;
+            background: #EDF1F4;
+        }
+
+        .costura-toast-progress-bar {
+            width: 100%;
+            height: 100%;
+            background: #829FB4;
+            transform-origin: left;
+            animation: costura-toast-countdown 5s linear forwards;
+        }
+
+        @keyframes costura-toast-countdown {
+            from {
+                transform: scaleX(1);
+            }
+            to {
+                transform: scaleX(0);
+            }
+        }
+
+        @media (max-width: 767px) {
+            .costura-nav {
+                grid-template-columns: minmax(0, 1fr) auto;
+                column-gap: 0.5rem;
+                min-height: 38px;
+            }
+
+            .costura-navbar .costura-logo {
+                font-size: 1.5rem !important;
+            }
+
+            .costura-account {
+                gap: 0.3rem;
+                font-size: 0.72rem;
+            }
+
+            .costura-navbar .costura-account-button,
+            .costura-navbar .costura-login-button,
+            .costura-navbar .costura-register-button {
+                min-height: 31px;
+                padding: 0.35rem 0.6rem;
+                font-size: 0.69rem !important;
+            }
+
+            .costura-navbar .costura-cart {
+                width: 33px;
+                height: 33px;
+            }
+
+            .costura-toast {
+                top: 14px !important;
+                right: 12px !important;
+                width: calc(100vw - 24px);
+            }
+        }
+
         @media (min-width: 768px) and (max-width: 1023px) {
             .costura-nav {
                 column-gap: 0.65rem;
@@ -341,58 +505,9 @@
                 font-size: 0.73rem !important;
             }
 
-            .costura-navbar .costura-menu a.costura-menu-active {
-                min-height: 36px;
-            }
-
             .costura-account {
                 gap: 0.3rem;
                 font-size: 0.75rem;
-            }
-
-            .costura-navbar .costura-account-button,
-            .costura-navbar .costura-login-button,
-            .costura-navbar .costura-register-button {
-                min-height: 36px;
-                padding-left: 0.7rem;
-                padding-right: 0.7rem;
-                font-size: 0.73rem !important;
-            }
-
-            .costura-navbar .costura-cart {
-                width: 35px;
-                height: 35px;
-            }
-        }
-
-        /* MOBILE */
-        @media (max-width: 767px) {
-            .costura-nav {
-                grid-template-columns: minmax(0, 1fr) auto;
-                column-gap: 0.5rem;
-                min-height: 38px;
-            }
-
-            .costura-navbar .costura-logo {
-                font-size: 1.5rem !important;
-            }
-
-            .costura-account {
-                gap: 0.3rem;
-                font-size: 0.75rem;
-            }
-
-            .costura-navbar .costura-account-button,
-            .costura-navbar .costura-login-button,
-            .costura-navbar .costura-register-button {
-                min-height: 34px;
-                padding: 0.4rem 0.65rem;
-                font-size: 0.72rem !important;
-            }
-
-            .costura-navbar .costura-cart {
-                width: 35px;
-                height: 35px;
             }
         }
     </style>
@@ -404,13 +519,11 @@
     <header class="costura-navbar">
         <nav class="costura-nav mx-auto max-w-6xl px-4 py-3 md:py-3.5">
 
-            {{-- LOGO --}}
             <a href="{{ route('home') }}" class="costura-logo">
                 <span>Sya's</span>
                 <span>Costura.</span>
             </a>
 
-            {{-- MENU NAVIGASI --}}
             <div class="costura-menu hidden text-[#34343A] md:flex">
                 @php
                     $menu = [
@@ -449,14 +562,12 @@
 
                 @auth
                     @if (auth()->user()->role === 'admin')
-                        <a href="/admin">Admin</a>
+                        <a href="{{ route('admin.dashboard') }}">Admin</a>
                     @endif
                 @endauth
             </div>
 
-            {{-- AKUN DAN KERANJANG --}}
             <div class="costura-account">
-
                 @php
                     $cartCount = collect(session('cart', []))->sum('quantity');
                 @endphp
@@ -488,35 +599,24 @@
                     @endif
                 </a>
 
-                {{-- AKUN --}}
                 @auth
-                    <div x-data="{ open: false }" class="relative">
-                        <button
-                            type="button"
-                            @click="open = !open"
-                            class="costura-account-button"
-                        >
-                            {{ auth()->user()->name }} ▾
-                        </button>
+                    @if (auth()->user()->role === 'admin')
+                        <a href="{{ route('admin.dashboard') }}"
+                           class="costura-account-button">
+                            Admin
+                        </a>
+                    @else
+                        <span class="text-xs font-semibold text-[#536D80]">
+                            {{ auth()->user()->name }}
+                        </span>
+                    @endif
 
-                        <div
-                            x-show="open"
-                            @click.outside="open = false"
-                            x-cloak
-                            x-transition
-                            class="absolute right-0 mt-3 w-44 rounded-xl border border-[#D5DEE5] bg-white p-2 shadow-xl"
-                        >
-                            <form method="POST" action="{{ route('logout') }}">
-                                @csrf
-                                <button
-                                    type="submit"
-                                    class="w-full rounded-lg px-3 py-2 text-left text-[#34343A] transition hover:bg-[#EAF2F6]"
-                                >
-                                    Keluar
-                                </button>
-                            </form>
-                        </div>
-                    </div>
+                    <form method="POST" action="{{ route('logout') }}">
+                        @csrf
+                        <button type="submit" class="costura-login-button">
+                            Keluar
+                        </button>
+                    </form>
                 @else
                     <a href="{{ route('login') }}" class="costura-login-button">
                         Masuk
@@ -532,19 +632,6 @@
 
     {{-- KONTEN HALAMAN --}}
     <main class="{{ request()->routeIs('home') ? 'w-full max-w-none px-0 py-0' : 'mx-auto min-h-[70vh] max-w-6xl px-4 py-8' }}">
-
-        @if (session('success'))
-            <div class="mb-5 rounded-xl border border-[#B7D0E0] bg-[#EAF2F6] px-5 py-3 text-sm font-medium text-[#435D70]">
-                ✓ {{ session('success') }}
-            </div>
-        @endif
-
-        @if ($errors->any())
-            <div class="mb-5 rounded-xl border border-[#D5DEE5] bg-[#EAF2F6] px-5 py-3 text-sm text-[#536D80]">
-                {{ $errors->first() }}
-            </div>
-        @endif
-
         @yield('content')
     </main>
 
@@ -579,6 +666,79 @@
     </footer>
 
     <x-whatsapp-popup />
+
+    {{-- POPUP SUKSES: DILETAKKAN PALING AKHIR AGAR BERADA DI DEPAN KONTEN --}}
+    @if (session('success'))
+        <div
+            id="costuraSuccessToast"
+            class="costura-toast"
+            role="status"
+            aria-live="polite"
+        >
+            <div class="costura-toast-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24"
+                     fill="none" stroke="currentColor"
+                     stroke-width="2" stroke-linecap="round"
+                     stroke-linejoin="round">
+                    <path d="M5 12.5l4.5 4.5L19 7"/>
+                </svg>
+            </div>
+
+            <div class="costura-toast-content">
+                <p class="costura-toast-heading">
+                    You're all set!
+                </p>
+
+                <p class="costura-toast-message">
+                    {{ session('success') }}
+                </p>
+            </div>
+
+            <button
+                type="button"
+                class="costura-toast-close"
+                onclick="closeCosturaToast()"
+                aria-label="Tutup notifikasi"
+            >
+                &times;
+            </button>
+
+            <div class="costura-toast-progress">
+                <div class="costura-toast-progress-bar"></div>
+            </div>
+        </div>
+
+        <script>
+            (function () {
+                const toast = document.getElementById('costuraSuccessToast');
+
+                if (!toast) return;
+
+                requestAnimationFrame(() => {
+                    toast.classList.add('toast-visible');
+                });
+
+                window.costuraToastTimer = setTimeout(() => {
+                    closeCosturaToast();
+                }, 5000);
+            })();
+
+            function closeCosturaToast() {
+                const toast = document.getElementById('costuraSuccessToast');
+
+                if (!toast) return;
+
+                clearTimeout(window.costuraToastTimer);
+
+                toast.classList.remove('toast-visible');
+                toast.classList.add('toast-hiding');
+
+                setTimeout(() => {
+                    toast.remove();
+                }, 400);
+            }
+        </script>
+    @endif
 
 </body>
 </html>

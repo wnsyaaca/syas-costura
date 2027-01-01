@@ -59,12 +59,19 @@ Route::get('/booking', [BookingCalendarController::class, 'index'])
 
 
 // ========================================
-// DASHBOARD CUSTOMER
+// DASHBOARD CUSTOMER / REDIRECT ADMIN
 // ========================================
 Route::get('/dashboard', function () {
-    return view('dashboard');
-})
-    ->middleware(['auth', 'verified'])
+
+    // Jika user adalah admin, arahkan ke dashboard admin
+    if (auth()->user()->isAdmin()) {
+        return redirect()->route('admin.dashboard');
+    }
+
+    // Jika user pelanggan, arahkan ke beranda
+    return redirect()->route('home');
+
+})->middleware(['auth', 'verified'])
     ->name('dashboard');
 
 
